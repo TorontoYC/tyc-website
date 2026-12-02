@@ -178,7 +178,7 @@ module.exports = async function handler(req, res) {
     if (err.httpCode === 413) {
       return res.status(413).json({
         error:
-          'Your photos are too large to send. Please reduce the file sizes or attach fewer photos (15 MB total limit) and try again.',
+          'Your photos are too large to send. Please reduce the file sizes or attach fewer photos and try again.',
       });
     }
     console.error('Multipart parse error:', err.message);
