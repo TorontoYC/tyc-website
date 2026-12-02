@@ -68,7 +68,8 @@
     @media (max-width: 768px) {
       .services-hero { min-height: 260px; }
       .services-hero-photos { grid-template-columns: repeat(2, 1fr); }
-      .services-hero-photos picture:nth-child(n+3) { display: none; }
+      .services-hero-photos picture:nth-child(2), .services-hero-photos picture:nth-child(3) { display: none; }
+      .services-hero-photos picture:nth-child(4) img { object-position: 10% 60%; }
       .services-hero::after { background: rgba(11,29,51,0.72); }
       .services-hero-copy { padding-top: 2.25rem; padding-bottom: 2.25rem; }
       .services-hero-sub { font-size: 1.05rem; }
@@ -105,8 +106,8 @@
   <section class="services-hero">
     <div class="services-hero-photos" aria-hidden="true">
         <picture>
-          <source srcset="/images/services/tyc-services-shrink-wrap.webp" type="image/webp">
-          <img src="/images/services/tyc-services-shrink-wrap.jpg" alt="" width="800" height="600">
+          <source srcset="/images/services/tyc-services-detailing.webp" type="image/webp">
+          <img src="/images/services/tyc-services-detailing.jpg" alt="" width="800" height="600">
         </picture>
         <picture>
           <source srcset="/images/services/tyc-services-seadek.webp" type="image/webp">
@@ -117,8 +118,8 @@
           <img src="/images/services/tyc-services-canvas.jpg" alt="" width="800" height="600">
         </picture>
         <picture>
-          <source srcset="/images/services/tyc-services-fiberglass.webp" type="image/webp">
-          <img src="/images/services/tyc-services-fiberglass.jpg" alt="" width="800" height="600">
+          <source srcset="/images/services/tyc-services-shrink-wrap.webp" type="image/webp">
+          <img src="/images/services/tyc-services-shrink-wrap.jpg" alt="" width="800" height="600">
         </picture>
     </div>
     <div class="container services-hero-copy">
