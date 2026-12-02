@@ -1,11 +1,11 @@
-# Toronto Yacht Club — Website
+# Toronto Yacht Club: Website
 
 Static HTML/CSS/JS website for Toronto Yacht Club, a marine detailing and repair company serving the Greater Toronto Area.
 
 ## Tech Stack
-- **HTML/CSS/JS** — no frameworks
-- **Vercel** — hosting (auto-deploys from this repo)
-- **Google Fonts** — DM Serif Display + Source Sans 3
+- **HTML/CSS/JS**: no frameworks
+- **Vercel**: hosting (auto-deploys from this repo)
+- **Google Fonts**: DM Serif Display + Source Sans 3
 
 ## Local Development
 Open any `.html` file in your browser, or use a local server:

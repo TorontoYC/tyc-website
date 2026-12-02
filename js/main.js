@@ -1,5 +1,5 @@
 /* ============================================
-   TORONTO YACHT CLUB — Main JS
+   TORONTO YACHT CLUB: Main JS
    ============================================ */
 
 // Mobile nav toggle

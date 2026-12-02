@@ -1,5 +1,5 @@
 /* ============================================
-   TORONTO YACHT CLUB — Main Stylesheet
+   TORONTO YACHT CLUB: Main Stylesheet
    ============================================ */
 
 :root {
@@ -105,10 +105,10 @@ h4 { font-size: 1.1rem; }
 .social-icons a:hover { background: var(--gold); color: var(--navy); }
 .social-icons svg { width: 16px; height: 16px; min-width: 16px; max-width: 16px; fill: currentColor; }
 
-/* CTA buttons in header — always visible */
+/* CTA buttons in header: always visible */
 .header-ctas { display: flex; gap: 0.5rem; }
 
-/* Nav toggle — hidden on desktop */
+/* Nav toggle: hidden on desktop */
 .nav-toggle {
   display: none;
   background: none; border: none; color: var(--white);
@@ -169,7 +169,7 @@ h4 { font-size: 1.1rem; }
 .brokerage-hero .brokerage-price { color: var(--white); }
 .hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
-/* Fullscreen hero — homepage */
+/* Fullscreen hero: homepage */
 .hero-fullscreen {
   position: relative; min-height: 85vh;
   display: flex; align-items: center; justify-content: center;
@@ -318,7 +318,7 @@ h4 { font-size: 1.1rem; }
   .nav-list { flex-direction: column; }
   .nav-list a { padding: 0.85rem 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
 
-  /* Keep CTAs visible on mobile — smaller size beside hamburger */
+  /* Keep CTAs visible on mobile, smaller size beside hamburger */
   .header-ctas {
     display: flex;
     gap: 0.35rem;
