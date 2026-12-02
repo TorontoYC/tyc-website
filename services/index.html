@@ -57,18 +57,22 @@
   </script>
   <!-- End MailerLite Universal -->
   <style>
-    .services-hero { background: var(--navy); color: var(--white); padding: 3rem 0 3.5rem; }
-    .services-hero h1 { color: var(--white); font-size: clamp(2.25rem, 5vw, 3.25rem); margin-bottom: 0.5rem; }
-    .services-hero-sub { color: var(--text-on-dark); font-size: 1.1rem; max-width: 640px; margin-bottom: 2rem; }
-    .services-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-    .services-tile { position: relative; display: block; overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 3; background: var(--navy-mid); }
-    .services-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition); }
-    .services-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,29,51,0.85) 0%, rgba(11,29,51,0) 55%); }
-    .services-tile-label { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.8rem; z-index: 1; color: var(--white); font-weight: 600; font-size: 1.05rem; line-height: 1.25; }
-    .services-tile:hover img, .services-tile:focus-visible img { transform: scale(1.04); }
-    .services-tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-    @media (max-width: 900px) { .services-tiles { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .services-hero { padding: 2rem 0 2.5rem; } .services-tiles { gap: 0.6rem; } .services-tile-label { font-size: 0.95rem; left: 0.6rem; bottom: 0.55rem; } }
+    .services-hero { position: relative; overflow: hidden; background: var(--navy); color: var(--white); min-height: 340px; display: flex; align-items: center; }
+    .services-hero-photos { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .services-hero-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .services-hero-photos picture { display: block; height: 100%; }
+    .services-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,29,51,0.88) 0%, rgba(11,29,51,0.7) 50%, rgba(11,29,51,0.45) 100%); }
+    .services-hero-copy { position: relative; z-index: 1; padding-top: 3rem; padding-bottom: 3rem; }
+    .services-hero h1 { color: var(--white); font-size: clamp(2.25rem, 5vw, 3.25rem); margin-bottom: 0.5rem; text-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .services-hero-sub { color: var(--white); font-size: 1.15rem; max-width: 620px; margin: 0; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+    @media (max-width: 768px) {
+      .services-hero { min-height: 260px; }
+      .services-hero-photos { grid-template-columns: repeat(2, 1fr); }
+      .services-hero-photos picture:nth-child(n+3) { display: none; }
+      .services-hero::after { background: rgba(11,29,51,0.72); }
+      .services-hero-copy { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+      .services-hero-sub { font-size: 1.05rem; }
+    }
   </style>
 </head>
 <body>
@@ -99,39 +103,27 @@
   </header>
 
   <section class="services-hero">
-    <div class="container">
+    <div class="services-hero-photos" aria-hidden="true">
+        <picture>
+          <source srcset="/images/services/tyc-services-shrink-wrap.webp" type="image/webp">
+          <img src="/images/services/tyc-services-shrink-wrap.jpg" alt="" width="800" height="600">
+        </picture>
+        <picture>
+          <source srcset="/images/services/tyc-services-seadek.webp" type="image/webp">
+          <img src="/images/services/tyc-services-seadek.jpg" alt="" width="800" height="600">
+        </picture>
+        <picture>
+          <source srcset="/images/services/tyc-services-canvas.webp" type="image/webp">
+          <img src="/images/services/tyc-services-canvas.jpg" alt="" width="800" height="600">
+        </picture>
+        <picture>
+          <source srcset="/images/services/tyc-services-fiberglass.webp" type="image/webp">
+          <img src="/images/services/tyc-services-fiberglass.jpg" alt="" width="800" height="600">
+        </picture>
+    </div>
+    <div class="container services-hero-copy">
       <h1>Boat Services</h1>
       <p class="services-hero-sub">Detailing, repair, canvas, flooring and shrink wrap from our shops on Lake Simcoe and Georgian Bay, plus mobile service across Toronto.</p>
-      <div class="services-tiles">
-        <a class="services-tile" href="/services/shrink-wrap">
-          <picture>
-            <source srcset="/images/services/tyc-services-shrink-wrap.webp" type="image/webp">
-            <img src="/images/services/tyc-services-shrink-wrap.jpg" alt="Powerboat shrink wrapped for winter on stands at a Lake Simcoe marina" width="800" height="600">
-          </picture>
-          <span class="services-tile-label">Shrink Wrap</span>
-        </a>
-        <a class="services-tile" href="/services/fiberglass-repair">
-          <picture>
-            <source srcset="/images/services/tyc-services-fiberglass.webp" type="image/webp">
-            <img src="/images/services/tyc-services-fiberglass.jpg" alt="Fiberglass bow taped off for gelcoat repair in the shop" width="800" height="600">
-          </picture>
-          <span class="services-tile-label">Fiberglass &amp; Gel Coat Repair</span>
-        </a>
-        <a class="services-tile" href="/services/seadek">
-          <picture>
-            <source srcset="/images/services/tyc-services-seadek.webp" type="image/webp">
-            <img src="/images/services/tyc-services-seadek.jpg" alt="SeaDek flooring on a swim platform and transom steps" width="800" height="600">
-          </picture>
-          <span class="services-tile-label">SeaDek Flooring</span>
-        </a>
-        <a class="services-tile" href="/services/canvas-upholstery">
-          <picture>
-            <source srcset="/images/services/tyc-services-canvas.webp" type="image/webp">
-            <img src="/images/services/tyc-services-canvas.jpg" alt="Black canvas enclosure with clear windows on a cruiser" width="800" height="600">
-          </picture>
-          <span class="services-tile-label">Canvas &amp; Upholstery</span>
-        </a>
-      </div>
     </div>
   </section>
 
