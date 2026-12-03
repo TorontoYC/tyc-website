@@ -292,7 +292,7 @@ h4 { font-size: 1.1rem; }
 .footer-nav li { margin-bottom: 0.35rem; }
 .footer-nav a { font-size: 0.9rem; }
 .footer-logo { height: 60px; width: auto; margin-bottom: 0.75rem; display: block; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
 
 /* ============================================
    PAGE-SPECIFIC
