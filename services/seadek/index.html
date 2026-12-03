@@ -19,7 +19,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=20261203c">
+  <link rel="stylesheet" href="/css/style.css?v=20261203d">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
@@ -334,9 +334,9 @@
       </div>
 
       <div class="form-container" id="seadek-form-container">
-        <form id="seadek-form" action="/api/send" method="POST" enctype="multipart/form-data">
+        <form id="seadek-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_seadek_estimate" tooldescription="Request a free estimate for SeaDek flooring on your boat.">
           <input type="hidden" name="_form_name" value="SeaDek Estimate">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" toolparamdescription="Spam check. Always leave this empty.">
 
           <div class="form-row">
             <div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
@@ -367,14 +367,14 @@
 
           <div class="form-group">
             <label>What Do You Need? <span style="font-weight:400;color:var(--text-light);">(select all that apply)</span></label>
-            <div class="checkbox-group">
+            <fieldset class="checkbox-group" toolparamdescription="Services you want. Pick one or more.">
               <label><input type="checkbox" name="services" value="Swim platform"> Swim platform</label>
               <label><input type="checkbox" name="services" value="Boarding steps"> Boarding steps</label>
               <label><input type="checkbox" name="services" value="Cockpit floor"> Cockpit floor</label>
               <label><input type="checkbox" name="services" value="Helm or step pads"> Helm or step pads</label>
               <label><input type="checkbox" name="services" value="Gunwales or bow"> Gunwales or bow</label>
               <label><input type="checkbox" name="services" value="Other"> Other</label>
-            </div>
+            </fieldset>
           </div>
 
           <div class="form-group">

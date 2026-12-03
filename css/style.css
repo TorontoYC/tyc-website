@@ -214,6 +214,8 @@ h4 { font-size: 1.1rem; }
 .section-header { text-align: center; max-width: 700px; margin: 0 auto 3rem; }
 .section-header p { color: var(--text-light); margin-top: 0.75rem; font-size: 1.05rem; }
 .section-dark .section-header p { color: var(--text-on-dark); }
+fieldset.checkbox-group, fieldset.tool-group { border: 0; padding: 0; margin-left: 0; margin-right: 0; min-width: 0; }
+fieldset.tool-group { margin: 0; }
 .brokerage-listing-body .section-label { color: var(--gold-text); }
 
 /* ============================================

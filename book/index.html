@@ -11,7 +11,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=20261203c">
+  <link rel="stylesheet" href="/css/style.css?v=20261203d">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
@@ -86,9 +86,9 @@
     <div class="container">
       <div class="form-container book-form">
 
-        <form id="book-form" action="/api/send" method="POST" enctype="multipart/form-data">
+        <form id="book-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="book_boat_service" tooldescription="Request a booking for boat detailing, cleaning, fiberglass repair, bottom paint, pressure wash or shrink wrap. Toronto Yacht Club confirms the booking by phone or email.">
           <input type="hidden" name="_form_name" value="Booking Request">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" toolparamdescription="Spam check. Always leave this empty.">
 
           <!-- CUSTOMER INFO -->
           <div class="service-section">
@@ -113,6 +113,7 @@
             </div>
           </div>
 
+          <fieldset class="tool-group" toolparamdescription="Services to book. Pick one or more. Prices are per foot of boat length unless noted.">
           <!-- CLEAN + WAX + POLISH -->
           <div class="service-section">
             <h2 class="service-section-title">Clean + Wax + Polish</h2>
@@ -234,6 +235,8 @@
               <div class="option-content"><label for="shrink_wrap" class="option-name">Winter shrink wrap</label><div class="option-price">Price on request</div></div>
             </div>
           </div>
+
+          </fieldset>
 
           <!-- PHOTOS -->
           <div class="service-section">

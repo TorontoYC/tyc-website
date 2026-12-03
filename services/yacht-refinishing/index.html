@@ -18,7 +18,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap"></noscript>
   <link rel="preload" as="image" href="/images/yacht-refinishing/tyc-yacht-refinishing-hero-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width: 600px)">
   <link rel="preload" as="image" href="/images/yacht-refinishing/tyc-yacht-refinishing-hero.webp" type="image/webp" fetchpriority="high" media="(min-width: 601px)">
-  <link rel="stylesheet" href="/css/style.css?v=20261203c">
+  <link rel="stylesheet" href="/css/style.css?v=20261203d">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
@@ -325,9 +325,9 @@
       </div>
 
       <div class="form-container" id="refinishing-form-container">
-        <form id="refinishing-form" action="/api/send" method="POST" enctype="multipart/form-data">
+        <form id="refinishing-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_yacht_refinishing_estimate" tooldescription="Request a free estimate for yacht refinishing (paint, gel coat restoration, teak).">
           <input type="hidden" name="_form_name" value="Yacht Refinishing Estimate">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" toolparamdescription="Spam check. Always leave this empty.">
 
           <div class="form-row">
             <div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name"></div>
@@ -358,14 +358,14 @@
 
           <div class="form-group">
             <label>What Do You Need? <span style="font-weight:400;color:var(--text-light);">(select all that apply)</span></label>
-            <div class="checkbox-group">
+            <fieldset class="checkbox-group" toolparamdescription="Services you want. Pick one or more.">
               <label><input type="checkbox" name="services" value="Gelcoat restoration / compound"> Gelcoat restoration / compound</label>
               <label><input type="checkbox" name="services" value="Compound, polish & wax"> Compound, polish &amp; wax</label>
               <label><input type="checkbox" name="services" value="Ceramic coating (3-year)"> Ceramic coating (3-year)</label>
               <label><input type="checkbox" name="services" value="Ceramic coating (5-year)"> Ceramic coating (5-year)</label>
               <label><input type="checkbox" name="services" value="Teak / brightwork refinishing"> Teak / brightwork refinishing</label>
               <label><input type="checkbox" name="services" value="Other / not sure"> Other / not sure</label>
-            </div>
+            </fieldset>
           </div>
 
           <div class="form-group">
