@@ -12,7 +12,8 @@
   <meta property="og:url" content="https://torontoyachtclub.ca/services/seadek">
   <meta property="og:image" content="https://torontoyachtclub.ca/images/seadek/tyc-seadek-hero.jpg">
   <link rel="canonical" href="https://torontoyachtclub.ca/services/seadek">
-  <link rel="preload" as="image" href="/images/seadek/tyc-seadek-hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/seadek/tyc-seadek-hero-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width: 600px)">
+  <link rel="preload" as="image" href="/images/seadek/tyc-seadek-hero.webp" type="image/webp" fetchpriority="high" media="(min-width: 601px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -256,6 +257,7 @@
   <section class="canvas-hero">
     <div class="hero-bg" role="presentation">
       <picture>
+        <source srcset="/images/seadek/tyc-seadek-hero-mobile.webp" type="image/webp" media="(max-width: 600px)">
         <source srcset="/images/seadek/tyc-seadek-hero.webp" type="image/webp">
         <img src="/images/seadek/tyc-seadek-hero.jpg" alt="Tan SeaDek with teak-style lines on a swim platform and boarding steps." class="hero-bg-img" fetchpriority="high" width="1200" height="675" loading="eager">
       </picture>
