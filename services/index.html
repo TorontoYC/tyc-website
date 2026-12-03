@@ -23,12 +23,18 @@
   {"@context":"https://schema.org","@type":"Organization","@id":"https://torontoyachtclub.ca/#organization","name":"Toronto Yacht Club","url":"https://torontoyachtclub.ca"}
   </script>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7YTZPD04CC"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-7YTZPD04CC');
+    // Load gtag.js after the page loads so it does not compete with the main image.
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-7YTZPD04CC';
+      document.head.appendChild(s);
+    });
   </script>
   <!-- MailerLite Universal -->
   <script>
