@@ -27,7 +27,7 @@
     .book-form .service-option .option-note { font-size: 0.85rem; color: var(--text-light, #777); margin-top: 0.2rem; }
     .book-form .section-note { font-size: 0.85rem; color: var(--text-light, #777); margin-top: 0.75rem; font-style: italic; }
     .book-form .auth-box { background: var(--bg-alt, #f8f7f4); border: 2px solid var(--gold, #c8a84e); border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem; }
-    .book-form .auth-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .book-form .auth-box h2, .book-form .auth-box h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 0.75rem; }
     .book-form .auth-box ul { font-size: 0.9rem; color: var(--text-light, #777); margin: 0 0 1rem 1.25rem; line-height: 1.6; }
     .book-form .auth-check { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 0.95rem; }
     .book-form .auth-check input { width: 20px; height: 20px; accent-color: var(--gold, #c8a84e); }
@@ -86,7 +86,7 @@
 
           <!-- CUSTOMER INFO -->
           <div class="service-section">
-            <h3 class="service-section-title">Customer Information</h3>
+            <h2 class="service-section-title">Customer Information</h2>
             <div class="form-row">
               <div class="form-group"><label for="name">Full Name *</label><input type="text" id="name" name="name" required placeholder="Your name"></div>
               <div class="form-group"><label for="phone">Phone Number *</label><input type="tel" id="phone" name="phone" required placeholder="289-000-0000"></div>
@@ -96,7 +96,7 @@
 
           <!-- VESSEL INFO -->
           <div class="service-section">
-            <h3 class="service-section-title">Vessel Information</h3>
+            <h2 class="service-section-title">Vessel Information</h2>
             <div class="form-row">
               <div class="form-group"><label for="boat_info">Make / Model / Year *</label><input type="text" id="boat_info" name="boat_info" required placeholder="e.g. Sea Ray Sundancer 370, 1998"></div>
               <div class="form-group"><label for="loa">Length Overall (LOA) *</label><input type="text" id="loa" name="loa" required placeholder="e.g. 37 ft"></div>
@@ -109,7 +109,7 @@
 
           <!-- CLEAN + WAX + POLISH -->
           <div class="service-section">
-            <h3 class="service-section-title">Clean + Wax + Polish</h3>
+            <h2 class="service-section-title">Clean + Wax + Polish</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Clean + Wax + Polish: Hull ($24/ft)" id="cwp_hull">
               <div class="option-content"><label for="cwp_hull" class="option-name">Hull</label><div class="option-price">$24 / ft</div></div>
@@ -122,7 +122,7 @@
 
           <!-- CLEAN + BUFF + WAX + POLISH -->
           <div class="service-section">
-            <h3 class="service-section-title">Clean + Buff + Wax + Polish</h3>
+            <h2 class="service-section-title">Clean + Buff + Wax + Polish</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Clean + Buff + Wax + Polish: Hull ($32/ft)" id="cbwp_hull">
               <div class="option-content"><label for="cbwp_hull" class="option-name">Hull</label><div class="option-price">$32 / ft</div></div>
@@ -136,7 +136,7 @@
 
           <!-- CERAMIC COATING -->
           <div class="service-section">
-            <h3 class="service-section-title">Ceramic Coating</h3>
+            <h2 class="service-section-title">Ceramic Coating</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Ceramic Coating: 3 Year Protection ($80/ft)" id="ceramic_3">
               <div class="option-content"><label for="ceramic_3" class="option-name">3 Year Protection</label><div class="option-price">$80 / ft</div></div>
@@ -149,7 +149,7 @@
 
           <!-- INTERIOR SPRING CLEANING -->
           <div class="service-section">
-            <h3 class="service-section-title">Interior Spring Cleaning</h3>
+            <h2 class="service-section-title">Interior Spring Cleaning</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Interior Spring Cleaning (from $15/ft)" id="interior_clean">
               <div class="option-content"><label for="interior_clean" class="option-name">Steam clean carpets, clean and condition vinyl, deep clean of all surfaces</label><div class="option-price">Starting from $15 / ft</div><div class="option-note">* Prices may vary depending on the condition of the vessel.</div></div>
@@ -158,7 +158,7 @@
 
           <!-- STEAM CLEAN CARPETS -->
           <div class="service-section">
-            <h3 class="service-section-title">Steam Clean Carpets</h3>
+            <h2 class="service-section-title">Steam Clean Carpets</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Steam Clean Carpets (price on request)" id="steam_carpets">
               <div class="option-content"><label for="steam_carpets" class="option-name">Steam clean carpets using a commercial extractor with heavy-duty suction vacuum</label><div class="option-price">Price on request</div><div class="option-note">Varies depending on the sq/ft and condition of the carpet.</div></div>
@@ -167,7 +167,7 @@
 
           <!-- EXTERIOR SPRING CLEANING -->
           <div class="service-section">
-            <h3 class="service-section-title">Exterior Spring Cleaning</h3>
+            <h2 class="service-section-title">Exterior Spring Cleaning</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Exterior Spring Cleaning (from $13/ft)" id="exterior_clean">
               <div class="option-content"><label for="exterior_clean" class="option-name">Spotless wash and dry of all surfaces, removal of grime and stains, window cleaning, teak cleaning, aluminium polish</label><div class="option-price">Starting from $13 / ft</div><div class="option-note">* Prices vary depending on the condition of the vessel.</div></div>
@@ -176,7 +176,7 @@
 
           <!-- REMOVE & CLEAN CANVAS -->
           <div class="service-section">
-            <h3 class="service-section-title">Remove &amp; Clean Canvas</h3>
+            <h2 class="service-section-title">Remove &amp; Clean Canvas</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Remove & Clean Canvas (price on request)" id="clean_canvas">
               <div class="option-content"><label for="clean_canvas" class="option-name">Remove and clean canvas</label><div class="option-price">Price available upon request</div></div>
@@ -185,7 +185,7 @@
 
           <!-- FIBERGLASS REPAIR -->
           <div class="service-section">
-            <h3 class="service-section-title">Fiberglass Repair</h3>
+            <h2 class="service-section-title">Fiberglass Repair</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Fiberglass Repair (labour from $120/ft + materials)" id="fiberglass">
               <div class="option-content"><label for="fiberglass" class="option-name">Fiberglass &amp; gel coat repair</label><div class="option-price">Labour starting from $120 / ft + materials</div><div class="option-note">Boats stored indoors need to be blocked outside to complete repairs.</div></div>
@@ -195,7 +195,7 @@
 
           <!-- BOTTOM PAINT -->
           <div class="service-section">
-            <h3 class="service-section-title">Bottom / Antifouling Paint</h3>
+            <h2 class="service-section-title">Bottom / Antifouling Paint</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Bottom Paint: removal + application (price varies)" id="bottom_paint">
               <div class="option-content"><label for="bottom_paint" class="option-name">Removal of existing antifouling paint plus application</label><div class="option-price">Price varies by condition &amp; paint choice</div><div class="option-note">Boats stored indoors need to be blocked outside to complete this service.</div></div>
@@ -204,7 +204,7 @@
 
           <!-- BOTTOM ACID WASH -->
           <div class="service-section">
-            <h3 class="service-section-title">Bottom Acid Wash</h3>
+            <h2 class="service-section-title">Bottom Acid Wash</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Bottom Acid Wash ($12/ft)" id="acid_wash">
               <div class="option-content"><label for="acid_wash" class="option-name">Bottom acid wash</label><div class="option-price">$12 / ft</div><div class="option-note">Fiberglass bottom boats only.</div></div>
@@ -213,7 +213,7 @@
 
           <!-- PRESSURE WASH -->
           <div class="service-section">
-            <h3 class="service-section-title">Pressure Wash</h3>
+            <h2 class="service-section-title">Pressure Wash</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Pressure Wash ($5/ft)" id="pressure_wash">
               <div class="option-content"><label for="pressure_wash" class="option-name">Soap and pressure wash bottom</label><div class="option-price">$5 / ft</div></div>
@@ -222,7 +222,7 @@
 
           <!-- SHRINK WRAP -->
           <div class="service-section">
-            <h3 class="service-section-title">Shrink Wrap</h3>
+            <h2 class="service-section-title">Shrink Wrap</h2>
             <div class="service-option">
               <input type="checkbox" name="services" value="Shrink Wrap (price on request)" id="shrink_wrap">
               <div class="option-content"><label for="shrink_wrap" class="option-name">Winter shrink wrap</label><div class="option-price">Price on request</div></div>
@@ -231,7 +231,7 @@
 
           <!-- PHOTOS -->
           <div class="service-section">
-            <h3 class="service-section-title">Photos &amp; Additional Info</h3>
+            <h2 class="service-section-title">Photos &amp; Additional Info</h2>
             <div class="form-group">
               <label for="photos">Upload Photos <span style="font-weight:400; color:var(--text-light, #777);">(optional)</span></label>
               <input type="file" id="photos" name="attachment" accept="image/*" multiple>
@@ -242,7 +242,7 @@
 
           <!-- AUTHORIZATION -->
           <div class="auth-box">
-            <h3>Authorization</h3>
+            <h2>Authorization</h2>
             <ul>
               <li>You, the owner, authorize Toronto Yacht Club to complete the work indicated above.</li>
               <li>You agree that the property is insured by you against any damages or loss while work is being completed on the vessel.</li>
