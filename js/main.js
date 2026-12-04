@@ -146,3 +146,39 @@ document.addEventListener('DOMContentLoaded', function () {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
   }, { passive: true });
 });
+
+// MailerLite newsletter form: it is injected after load, so it is tagged here
+// once it appears. Names it as a WebMCP tool for agents, and sets its "Get the
+// Calendar" h4 to heading level 2 so heading levels never skip.
+(function () {
+  function tag(box) {
+    var form = box.querySelector('form.ml-block-form');
+    if (!form) return false;
+    if (form.hasAttribute('toolname')) return true;
+    // Chrome checks a form after each attribute change, so the form leaves the
+    // page while both are set, then the same element goes back (MailerLite's
+    // submit handling stays attached).
+    var parent = form.parentNode, next = form.nextSibling;
+    parent.removeChild(form);
+    form.setAttribute('tooldescription', 'Sign up for the free Toronto Yacht Club boat maintenance calendar and monthly checklist emails.');
+    form.setAttribute('toolname', 'get_maintenance_calendar');
+    form.querySelectorAll('input:not([type="hidden"])').forEach(function (i) {
+      if (i.type === 'email') i.setAttribute('toolparamdescription', 'Email address to send the calendar to.');
+      else if (!i.hasAttribute('toolparamdescription')) {
+        var d = i.getAttribute('aria-label') || i.getAttribute('placeholder');
+        if (d) i.setAttribute('toolparamdescription', d);
+      }
+    });
+    parent.insertBefore(form, next);
+    box.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(function (h) {
+      h.setAttribute('role', 'heading');
+      h.setAttribute('aria-level', '2');
+    });
+    return true;
+  }
+  document.querySelectorAll('.ml-embedded').forEach(function (box) {
+    if (tag(box)) return;
+    var mo = new MutationObserver(function () { if (tag(box)) mo.disconnect(); });
+    mo.observe(box, { childList: true, subtree: true });
+  });
+})();
