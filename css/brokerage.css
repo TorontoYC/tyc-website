@@ -63,3 +63,13 @@
 .bk-aside-contact{margin-top:.5rem}
 .bk-aside-contact a{color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.bk-form-grid{grid-template-columns:1fr}.bk-form-aside{position:static;padding:2rem}.bk-form-section{padding:3.5rem 0}}
+.hero.brokerage-hero{padding:2rem 0 1.75rem;background:var(--navy);border-bottom:1px solid rgba(196,154,60,.35)}
+.hero.brokerage-hero::before{display:none}
+.hero.brokerage-hero .breadcrumb{font-size:.85rem;margin-bottom:1rem}
+.hero.brokerage-hero .hero-content{max-width:none;display:grid;grid-template-columns:1fr auto;column-gap:2rem;align-items:end}
+.hero.brokerage-hero .section-label{grid-column:1;letter-spacing:.22em;font-size:.75rem;margin-bottom:0}
+.hero.brokerage-hero h1{grid-column:1;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.12;margin:.25rem 0 .4rem}
+.hero.brokerage-hero p:not(.section-label){grid-column:1;font-size:1rem;margin:0;color:var(--text-on-dark)}
+.hero.brokerage-hero .brokerage-price{grid-column:2;grid-row:1/span 3;align-self:end;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--gold);white-space:nowrap}
+.hero.brokerage-hero+.section{padding-top:2rem}
+@media(max-width:600px){.hero.brokerage-hero{padding:1.25rem 0 1.25rem}.hero.brokerage-hero .hero-content{grid-template-columns:1fr}.hero.brokerage-hero .brokerage-price{grid-column:1;grid-row:auto;margin-top:.6rem;font-size:1.7rem}.hero.brokerage-hero .breadcrumb{margin-bottom:.6rem}.hero.brokerage-hero+.section{padding-top:1.25rem}}
