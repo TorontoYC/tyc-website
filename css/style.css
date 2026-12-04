@@ -391,3 +391,9 @@ fieldset.tool-group { margin: 0; }
 .site-footer::before{content:'';position:fixed;inset:0;z-index:-1;background-color:var(--navy);pointer-events:none}
 .site-footer.has-water::before{background-image:linear-gradient(180deg,rgba(11,29,51,.55),rgba(11,29,51,.72)),url(/images/tyc-water-texture.webp);background-size:cover;background-position:center}
 @media(max-width:768px){.site-footer.has-water::before{background-image:linear-gradient(180deg,rgba(11,29,51,.55),rgba(11,29,51,.72)),url(/images/tyc-water-texture-mobile.webp)}}
+/* About page: crew photo beside the story on desktop, above it on phones */
+.about-layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:3.5rem;align-items:start}
+.about-layout .about-content{max-width:680px;margin:0}
+.about-photo{margin:0;position:sticky;top:140px}
+.about-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius);box-shadow:0 10px 40px var(--shadow)}
+@media(max-width:860px){.about-layout{grid-template-columns:1fr;gap:2rem}.about-photo{position:static}.about-photo img{aspect-ratio:4/3}}
