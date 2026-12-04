@@ -252,15 +252,20 @@ fieldset.tool-group { margin: 0; }
 .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
 .gallery-item:hover img { transform: scale(1.05); }
 
-/* Lightbox */
-.lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; padding: 2rem; }
+/* Lightbox: enlarged photo view. Round arrows sit just inside the photo edges (main.js places them), with a photo counter; swipe and arrow keys work too. */
+.lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; padding: 4rem 0.75rem; }
 .lightbox.active { display: flex; }
-.lightbox img { max-width: 90vw; max-height: 85vh; border-radius: var(--radius); }
-.lightbox-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--white); font-size: 2rem; cursor: pointer; }
-.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: white; font-size: 2rem; padding: 0.5rem 1rem; cursor: pointer; border-radius: var(--radius); }
-.lightbox-nav:hover { background: rgba(255,255,255,0.3); }
-.lightbox-prev { left: 1rem; }
-.lightbox-next { right: 1rem; }
+.lightbox img { max-width: min(94vw, 1400px); max-height: 80vh; border-radius: var(--radius); }
+.lightbox-close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: none; border: none; color: var(--white); font-size: 2.2rem; line-height: 1; cursor: pointer; }
+.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--white); color: var(--navy); box-shadow: 0 2px 12px rgba(0,0,0,0.45); cursor: pointer; transition: background var(--transition); }
+.lightbox-nav[hidden] { display: none; }
+.lightbox-nav:focus-visible { background: var(--gold); }
+@media (hover: hover) { .lightbox-nav:hover { background: var(--gold); } }
+.lightbox-nav:focus-visible, .lightbox-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.lightbox-nav svg { width: 24px; height: 24px; }
+.lightbox-prev { left: 0.75rem; }
+.lightbox-next { right: 0.75rem; }
+.lightbox-count { position: absolute; top: 1.4rem; left: 50%; transform: translateX(-50%); margin: 0; padding: 0.3rem 0.85rem; border-radius: 999px; background: rgba(255,255,255,0.14); color: var(--white); font-size: 0.9rem; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* ============================================
    FORMS
