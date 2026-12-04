@@ -166,12 +166,18 @@ const SEASONAL_SEGMENT_ID = '14a53c1d-02cd-458c-8163-be2ce2a90dbd';
 async function addToSeasonalList(fields, formName) {
   const email = String(first(fields.email)).trim();
   if (!email) return;
+  if (!process.env.RESEND_CONTACTS_KEY) {
+    console.error('Seasonal list add skipped: RESEND_CONTACTS_KEY not set');
+    return;
+  }
   const name = String(first(fields.name)).trim();
   try {
     const r = await fetch('https://api.resend.com/contacts', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        // RESEND_CONTACTS_KEY: a full-access key. The site's RESEND_API_KEY is
+        // sending-only, and Resend refuses contact writes with it (401).
+        Authorization: `Bearer ${process.env.RESEND_CONTACTS_KEY || process.env.RESEND_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
