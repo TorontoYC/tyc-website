@@ -159,6 +159,39 @@ function buildFlagReasonsHtml(reasons) {
 </div>`;
 }
 
+// Resend segment "TYC seasonal reminders" (this Resend account also sends for
+// Shrink Wrap Mafia, so TYC contacts live in their own segment).
+const SEASONAL_SEGMENT_ID = '14a53c1d-02cd-458c-8163-be2ce2a90dbd';
+
+async function addToSeasonalList(fields, formName) {
+  const email = String(first(fields.email)).trim();
+  if (!email) return;
+  const name = String(first(fields.name)).trim();
+  try {
+    const r = await fetch('https://api.resend.com/contacts', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email,
+        ...(name && { first_name: name.split(/\s+/)[0] }),
+        unsubscribed: false,
+        properties: {
+          consent_form: formName,
+          consent_date: new Date().toISOString(),
+        },
+        segments: [{ id: SEASONAL_SEGMENT_ID }],
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) console.error('Seasonal list add failed:', r.status, await r.text());
+  } catch (err) {
+    console.error('Seasonal list add threw:', err.message);
+  }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -248,6 +281,13 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({
       error: 'Your message could not be sent. Please try again or call us at 289-325-0457.',
     });
+  }
+
+  // Seasonal reminders opt-in: add the sender to the TYC list in Resend.
+  // Never blocks the form: the email to Javier has already gone, and it shows
+  // "Seasonal Reminders: Yes", so the consent is on record either way.
+  if (!spamCheck.flagged && first(fields.seasonal_reminders) === 'Yes') {
+    await addToSeasonalList(fields, formName);
   }
 
   return res.status(200).json({ ok: true });
