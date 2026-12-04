@@ -328,6 +328,7 @@
       }
 
       if (res.ok) {
+        if (typeof gtag === 'function') { var fn = form.querySelector('[name="_form_name"]'); gtag('event', 'generate_lead', { form_name: fn ? fn.value : form.id }); }
         form.style.display = 'none';
         document.getElementById('form-success').classList.add('show');
       } else {

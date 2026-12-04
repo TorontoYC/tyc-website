@@ -538,6 +538,7 @@
       }
 
       if (res.ok) {
+        if (typeof gtag === 'function') { var fn = form.querySelector('[name="_form_name"]'); gtag('event', 'generate_lead', { form_name: fn ? fn.value : form.id }); }
         var hdr = document.getElementById('estimate-header');
         if (hdr) hdr.style.display = 'none';
         var container = document.getElementById('canvas-form-container');
