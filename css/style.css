@@ -378,7 +378,7 @@ fieldset.tool-group { margin: 0; }
 .bk-hero-short{min-height:520px}
 @media(max-width:768px){.bk-hero-short .bk-hero-content{padding-top:12rem}}
 /* Compact page header: no photo, for pages that don't need one (about, our work, contact) */
-.page-head{background:var(--navy);padding:3rem 0 2.5rem;border-bottom:1px solid rgba(196,154,60,.35)}
+.page-head{background-color:var(--navy);background-image:linear-gradient(90deg,rgba(11,29,51,.92) 0%,rgba(11,29,51,.7) 55%,rgba(11,29,51,.45) 100%),url(/images/heroes/tyc-water.jpg);background-image:linear-gradient(90deg,rgba(11,29,51,.92) 0%,rgba(11,29,51,.7) 55%,rgba(11,29,51,.45) 100%),image-set(url(/images/heroes/tyc-water.webp) type("image/webp"),url(/images/heroes/tyc-water.jpg) type("image/jpeg"));background-size:cover;background-position:center;padding:3.5rem 0 3rem;border-bottom:1px solid rgba(196,154,60,.35)}
 .page-head .section-label{letter-spacing:.22em}
 .page-head h1{color:var(--white);font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1;margin:.25rem 0 .5rem}
 .page-head p:not(.section-label){color:var(--text-on-dark);font-size:1.1rem;max-width:640px;line-height:1.7}

@@ -15,15 +15,11 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=20261203f">
+  <link rel="stylesheet" href="/css/style.css?v=20261203g">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
   <style>
-    .blog-head { background: var(--navy); padding: 3rem 0 2.5rem; border-bottom: 1px solid rgba(196,154,60,.35); }
-    .blog-head .section-label { letter-spacing: .22em; }
-    .blog-head h1 { color: var(--white); font-size: clamp(2.4rem, 5vw, 3.6rem); margin: .25rem 0 .5rem; }
-    .blog-head p:not(.section-label) { color: var(--text-on-dark); font-size: 1.1rem; max-width: 620px; line-height: 1.7; }
     .blog-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem; }
     .blog-card { display: flex; flex-direction: column; color: inherit; }
     .blog-card:hover { color: inherit; }
@@ -36,7 +32,7 @@
     .blog-card:hover h2 { color: var(--gold-text); }
     .blog-card-body p:not(.blog-card-tag) { color: var(--text-light); line-height: 1.6; font-size: .97rem; }
     @media (max-width: 960px) { .blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .blog-head { padding: 2rem 0 1.75rem; } .blog-list { grid-template-columns: 1fr; gap: 2.25rem; } }
+    @media (max-width: 600px) { .blog-list { grid-template-columns: 1fr; gap: 2.25rem; } }
   </style>
   <!-- Google tag (gtag.js) -->
   <script>
@@ -107,13 +103,13 @@
   </header>
   <main>
 
-  <section class="blog-head"><div class="container"><p class="section-label">For Boat Owners</p><h1>Blog</h1><p>Practical articles for Ontario boat owners, written from a working marine shop.</p></div></section>
+  <section class="page-head"><div class="container"><p class="section-label">For Boat Owners</p><h1>Blog</h1><p>Practical articles for Ontario boat owners, written from a working marine shop.</p></div></section>
 
   <section class="section">
     <div class="container">
       <div class="blog-list">
         <a class="blog-card" href="/blog/fiberglass-crack-cosmetic-or-structural">
-          <div class="blog-card-img"><img src="/images/fiberglass-repair/tyc-fiberglass-repair-gouge-before-sm.webp" alt="Gelcoat damage taped off for repair" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Fiberglass</p>
+          <div class="blog-card-img"><img src="/images/fiberglass-repair/tyc-fiberglass-repair-gouge-before-sm.webp" alt="Gelcoat damage taped off for repair" fetchpriority="high" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Fiberglass</p>
           <h2>Is That Crack in Your Boat Cosmetic or Structural?</h2>
           <p>How to tell a gelcoat crack from structural damage, and which cracks need a repair before next season.</p></div>
         </a>
