@@ -8,7 +8,6 @@
   <meta property="og:title" content="Blog | Toronto Yacht Club">
   <meta property="og:description" content="Marine maintenance, canvas, detailing, and boat ownership articles from Toronto Yacht Club.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://torontoyachtclub.ca/images/heroes/tyc-blog-hero.jpg">
   <meta property="og:url" content="https://torontoyachtclub.ca/blog">
   <link rel="canonical" href="https://torontoyachtclub.ca/blog">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,46 +15,28 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="preload" as="image" href="/images/heroes/tyc-blog-hero-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width: 600px)">
-  <link rel="preload" as="image" href="/images/heroes/tyc-blog-hero.webp" type="image/webp" fetchpriority="high" media="(min-width: 601px)">
   <link rel="stylesheet" href="/css/style.css?v=20261203e">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
   <style>
-    .blog-hero {
-      background: var(--navy);
-      color: var(--white);
-      padding: 4rem 0 3rem;
-      text-align: center;
-    }
-    .blog-hero h1 { color: var(--white); margin-bottom: 0.75rem; }
-    .blog-hero p {
-      color: var(--text-on-dark);
-      font-size: 1.1rem;
-      max-width: 680px;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
-    .blog-list {
-      display: grid;
-      grid-template-columns: minmax(0, 760px);
-      justify-content: center;
-      gap: 1.5rem;
-    }
-    .blog-card {
-      display: block;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 2rem;
-      box-shadow: 0 2px 10px var(--shadow);
-      color: inherit;
-    }
-    .blog-card:hover { color: inherit; box-shadow: 0 6px 24px var(--shadow); }
-    .blog-card h2 { margin-bottom: 0.75rem; }
-    .blog-card p { color: var(--text-light); line-height: 1.65; }
+    .blog-head { background: var(--navy); padding: 3rem 0 2.5rem; border-bottom: 1px solid rgba(196,154,60,.35); }
+    .blog-head .section-label { letter-spacing: .22em; }
+    .blog-head h1 { color: var(--white); font-size: clamp(2.4rem, 5vw, 3.6rem); margin: .25rem 0 .5rem; }
+    .blog-head p:not(.section-label) { color: var(--text-on-dark); font-size: 1.1rem; max-width: 620px; line-height: 1.7; }
+    .blog-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem; }
+    .blog-card { display: flex; flex-direction: column; color: inherit; }
+    .blog-card:hover { color: inherit; }
+    .blog-card-img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--sky); }
+    .blog-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .blog-card:hover .blog-card-img img { transform: scale(1.04); }
+    .blog-card-body { padding-top: 1rem; }
+    .blog-card-tag { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); margin-bottom: .4rem; }
+    .blog-card h2 { font-size: 1.35rem; line-height: 1.25; margin-bottom: .5rem; }
+    .blog-card:hover h2 { color: var(--gold-text); }
+    .blog-card-body p:not(.blog-card-tag) { color: var(--text-light); line-height: 1.6; font-size: .97rem; }
+    @media (max-width: 960px) { .blog-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .blog-head { padding: 2rem 0 1.75rem; } .blog-list { grid-template-columns: 1fr; gap: 2.25rem; } }
   </style>
   <!-- Google tag (gtag.js) -->
   <script>
@@ -126,46 +107,55 @@
   </header>
   <main>
 
-  <section class="bk-hero bk-hero-short"><picture class="bk-hero-media"><source srcset="/images/heroes/tyc-blog-hero-mobile.webp" type="image/webp" media="(max-width: 600px)"><source srcset="/images/heroes/tyc-blog-hero.webp" type="image/webp"><img src="/images/heroes/tyc-blog-hero.jpg" alt="Canvas enclosure on a cruiser at the marina" width="720" height="960" loading="eager" fetchpriority="high"></picture><div class="bk-hero-content"><p class="section-label">For Boat Owners</p><h1>Blog</h1><p>Practical articles for Ontario boat owners.</p></div></section>
+  <section class="blog-head"><div class="container"><p class="section-label">For Boat Owners</p><h1>Blog</h1><p>Practical articles for Ontario boat owners, written from a working marine shop.</p></div></section>
 
   <section class="section">
     <div class="container">
       <div class="blog-list">
         <a class="blog-card" href="/blog/fiberglass-crack-cosmetic-or-structural">
+          <div class="blog-card-img"><img src="/images/fiberglass-repair/tyc-fiberglass-repair-gouge-before-sm.webp" alt="Gelcoat damage taped off for repair" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Fiberglass</p>
           <h2>Is That Crack in Your Boat Cosmetic or Structural?</h2>
-          <p>How to tell a gelcoat crack from structural damage, and which cracks need a repair before next season.</p>
+          <p>How to tell a gelcoat crack from structural damage, and which cracks need a repair before next season.</p></div>
         </a>
         <a class="blog-card" href="/blog/transom-rot-repair">
+          <div class="blog-card-img"><img src="/images/fiberglass-repair/tyc-fiberglass-transom-01-rot-sm.webp" alt="Rotted transom core exposed during repair" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Fiberglass</p>
           <h2>Transom Rot: What It Looks Like Inside and How It's Repaired</h2>
-          <p>How water gets into a transom core, what rot looks like inside, how it's repaired, and the warning signs to check on your own boat.</p>
+          <p>How water gets into a transom core, what rot looks like inside, how it's repaired, and the warning signs to check on your own boat.</p></div>
         </a>
         <a class="blog-card" href="/blog/boat-winter-storage-damage-ontario">
+          <div class="blog-card-img"><img src="/images/shrink-wrap/tyc-shrink-wrap-10-sm.webp" alt="Shrink wrapped boat in winter storage" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Storage</p>
           <h2>What We Find in April</h2>
-          <p>Six months under a wrap does things to a boat. What comes out damaged in the spring, what caused it back in October, and what it costs to fix instead of prevent.</p>
+          <p>Six months under a wrap does things to a boat. What comes out damaged in the spring, what caused it back in October, and what it costs to fix instead of prevent.</p></div>
         </a>
         <a class="blog-card" href="/blog/boat-cleaning-vs-detailing-ontario">
+          <div class="blog-card-img"><img src="/images/detailing/tyc-detailing-finished-sm.webp" alt="Boat at the dock after a detail" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Detailing</p>
           <h2>Boat Cleaning, Detailing and Polishing: What Your Boat Actually Needs</h2>
-          <p>Wash, detail, restoration. Three shops will use three different words for what sounds like the same job. Here is how to tell which one your boat actually needs.</p>
+          <p>Wash, detail, restoration. Three shops will use three different words for what sounds like the same job. Here is how to tell which one your boat actually needs.</p></div>
         </a>
         <a class="blog-card" href="/blog/shrink-wrap-vs-tarp-boat-storage-ontario">
+          <div class="blog-card-img"><img src="/images/shrink-wrap/tyc-shrink-wrap-05-sm.webp" alt="Boat being shrink wrapped in the yard" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Storage</p>
           <h2>Shrink Wrap vs Tarp vs Indoor Storage: What Actually Protects a Boat Over an Ontario Winter</h2>
-          <p>Cold does not damage boats, water does. What a tarp, shrink wrap, and indoor storage each actually protect against through an Ontario winter, and the mistake that causes most of the mildew.</p>
+          <p>Cold does not damage boats, water does. What a tarp, shrink wrap, and indoor storage each actually protect against through an Ontario winter, and the mistake that causes most of the mildew.</p></div>
         </a>
         <a class="blog-card" href="/blog/what-is-my-boat-worth-ontario">
+          <div class="blog-card-img"><img src="/images/brokerage/searay-370/01-sm.webp" alt="Cruiser at the dock" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Selling</p>
           <h2>What Is Your Boat Actually Worth? How Used Boat Pricing Works in Ontario</h2>
-          <p>There is no Blue Book for boats. What actually sets the price: condition, hours, records, the trailer, and timing. And why instant online valuations miss.</p>
+          <p>There is no Blue Book for boats. What actually sets the price: condition, hours, records, the trailer, and timing. And why instant online valuations miss.</p></div>
         </a>
         <a class="blog-card" href="/blog/what-a-marine-survey-checks">
+          <div class="blog-card-img"><img src="/images/brokerage/carver-2002/carver-2002-20-engine-badge.webp" alt="Engine badge on a twin-engine cruiser" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Buying</p>
           <h2>What a Marine Survey Actually Checks Before You Buy a Boat</h2>
-          <p>What a pre-purchase survey covers, what it costs in Ontario, and how to use the results to buy a used boat with your eyes open.</p>
+          <p>What a pre-purchase survey covers, what it costs in Ontario, and how to use the results to buy a used boat with your eyes open.</p></div>
         </a>
         <a class="blog-card" href="/blog/when-to-sell-your-boat-ontario">
+          <div class="blog-card-img"><img src="/images/brokerage/cruisers-1999/cruisers-1999-01-hero-sm.webp" alt="Motor yacht at the dock" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Selling</p>
           <h2>How to Sell a Boat in Ontario: Timing, Price, and Private Sale vs Broker</h2>
-          <p>How to sell a boat in Ontario: the best time of year to list, what your boat is actually worth, and whether to sell it privately or through a broker.</p>
+          <p>How to sell a boat in Ontario: the best time of year to list, what your boat is actually worth, and whether to sell it privately or through a broker.</p></div>
         </a>
         <a class="blog-card" href="/blog/bimini-vs-full-enclosure-vs-mooring-cover">
+          <div class="blog-card-img"><img src="/images/canvas/tyc-canvas-enclosure-01-sm.webp" alt="Full canvas enclosure on a cruiser" loading="lazy" width="640" height="400"></div><div class="blog-card-body"><p class="blog-card-tag">Canvas</p>
           <h2>Bimini vs. Full Enclosure vs. Mooring Cover: Which One Do You Actually Need?</h2>
-          <p>Three different pieces of canvas, three different jobs. Here's what each one is for.</p>
+          <p>Three different pieces of canvas, three different jobs. Here's what each one is for.</p></div>
         </a>
       </div>
     </div>
