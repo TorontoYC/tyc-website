@@ -73,3 +73,4 @@
 .hero.brokerage-hero .brokerage-price{grid-column:2;grid-row:1/span 3;align-self:end;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--gold);white-space:nowrap}
 .hero.brokerage-hero+.section{padding-top:2rem}
 @media(max-width:600px){.hero.brokerage-hero{padding:1.25rem 0 1.25rem}.hero.brokerage-hero .hero-content{grid-template-columns:1fr}.hero.brokerage-hero .brokerage-price{grid-column:1;grid-row:auto;margin-top:.6rem;font-size:1.7rem}.hero.brokerage-hero .breadcrumb{margin-bottom:.6rem}.hero.brokerage-hero+.section{padding-top:1.25rem}}
+@media(max-width:900px){.bk-form-first .bk-form-aside{order:2}}
