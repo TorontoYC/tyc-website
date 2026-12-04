@@ -384,3 +384,10 @@ fieldset.tool-group { margin: 0; }
 .page-head p:not(.section-label){color:var(--text-on-dark);font-size:1.1rem;max-width:640px;line-height:1.7}
 .page-head a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.page-head{padding:2rem 0 1.75rem}.page-head p:not(.section-label){font-size:1.02rem}}
+/* Footer water: a still water texture behind the footer; the text scrolls over it.
+   The layer is position:fixed and clipped to the footer by clip-path (works on iPhone, where background-attachment:fixed does not).
+   The image is added after the page loads (main.js adds .has-water) so it never competes with the page's main photo. */
+.site-footer{position:relative;clip-path:inset(0)}
+.site-footer::before{content:'';position:fixed;inset:0;z-index:-1;background-color:var(--navy);pointer-events:none}
+.site-footer.has-water::before{background-image:linear-gradient(180deg,rgba(11,29,51,.55),rgba(11,29,51,.72)),url(/images/tyc-water-texture.webp);background-size:cover;background-position:center}
+@media(max-width:768px){.site-footer.has-water::before{background-image:linear-gradient(180deg,rgba(11,29,51,.55),rgba(11,29,51,.72)),url(/images/tyc-water-texture-mobile.webp)}}

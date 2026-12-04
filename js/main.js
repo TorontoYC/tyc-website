@@ -61,3 +61,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 });
+
+// Footer water texture: add it after the page has loaded so it never slows the first screen.
+window.addEventListener('load', function () {
+  var f = document.querySelector('.site-footer');
+  if (f) f.classList.add('has-water');
+});
