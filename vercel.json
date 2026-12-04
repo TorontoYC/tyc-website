@@ -15,7 +15,8 @@
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Origin-Trial", "value": "Amv50FFrJ6WSrHHDay0yEYQHURvJxG9CYtCu+l4oY85uAwB7j6N7Ld28Tv2nhpH+XmW8BVCY29ZmNE9j76qbSQgAAABTeyJvcmlnaW4iOiJodHRwczovL3Rvcm9udG95YWNodGNsdWIuY2E6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMH0=" }
       ]
     },
     {
