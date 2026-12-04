@@ -399,3 +399,5 @@ fieldset.tool-group { margin: 0; }
 @media(max-width:860px){.about-layout{grid-template-columns:1fr;gap:2rem}.about-photo{position:static}.about-photo img{aspect-ratio:4/3}}
 .about-facts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;margin-top:2.25rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.92rem;line-height:1.4;color:var(--text-light)}
 .about-facts strong{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.15rem;color:var(--navy)}
+/* Call buttons: "Call us" on phones (the tap dials); the number shows on desktop, where the button cannot dial */
+.call-num{display:none}@media(min-width:769px){.call-num{display:inline}}
