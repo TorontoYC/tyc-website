@@ -377,3 +377,10 @@ fieldset.tool-group { margin: 0; }
 @media(max-width:768px){.bk-hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:0}.bk-hero-media{position:absolute;inset:0}.bk-hero-media::after{background:linear-gradient(180deg,rgba(11,29,51,.1) 0%,rgba(11,29,51,.45) 30%,rgba(11,29,51,.9) 55%,var(--navy) 80%)}.bk-hero-content{position:relative;padding:15rem 5vw 2.5rem;max-width:none}.bk-hero h1{font-size:2.3rem}.bk-hero p:not(.section-label){font-size:1.05rem;margin-bottom:1.5rem}.bk-proof-grid{grid-template-columns:repeat(2,1fr)}.bk-proof-item{padding:1.2rem .75rem}.bk-proof-item:nth-child(3){border-left:0}.bk-proof-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.bk-proof-big{font-size:1.6rem}.bk-proof-small{font-size:.72rem}}
 .bk-hero-short{min-height:520px}
 @media(max-width:768px){.bk-hero-short .bk-hero-content{padding-top:12rem}}
+/* Compact page header: no photo, for pages that don't need one (about, our work, contact) */
+.page-head{background:var(--navy);padding:3rem 0 2.5rem;border-bottom:1px solid rgba(196,154,60,.35)}
+.page-head .section-label{letter-spacing:.22em}
+.page-head h1{color:var(--white);font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.1;margin:.25rem 0 .5rem}
+.page-head p:not(.section-label){color:var(--text-on-dark);font-size:1.1rem;max-width:640px;line-height:1.7}
+.page-head a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.page-head{padding:2rem 0 1.75rem}.page-head p:not(.section-label){font-size:1.02rem}}
