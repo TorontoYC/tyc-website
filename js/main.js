@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var thumbs = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-thumb]'));
   if (!gridItems.length && !(main && thumbs.length)) return;
 
-  var chev = function (d) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"></path></svg>'; };
+  var chev = function (d) { return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"></path></svg>'; };
   var dialog = document.createElement('dialog');
   dialog.className = 'lightbox';
   dialog.setAttribute('aria-label', 'Photo');
