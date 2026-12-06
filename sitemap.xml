@@ -91,6 +91,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://torontoyachtclub.ca/privacy</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://torontoyachtclub.ca/service-terms</loc>
     <lastmod>2026-08-26</lastmod>
     <priority>0.8</priority>
