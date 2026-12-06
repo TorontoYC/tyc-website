@@ -317,6 +317,9 @@ fieldset.tool-group { margin: 0; }
 }
 .footer-logo { height: 60px; width: auto; margin-bottom: 0.75rem; display: block; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+.footer-legal { display: inline-block; margin-left: 0.5rem; }
+.footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 2px; display: inline-block; padding: 0.35rem 0.15rem; }
+.footer-bottom a:hover { color: var(--gold); }
 
 /* ============================================
    PAGE-SPECIFIC
