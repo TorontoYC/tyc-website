@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/contact", "destination": "/inquiries", "permanent": true },
     { "source": "/sell-your-boat", "destination": "/brokerage/sell", "permanent": true },
     { "source": "/local-listings", "destination": "/brokerage", "permanent": true },
     { "source": "/brokerage/listings", "destination": "/brokerage", "permanent": true },
