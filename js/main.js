@@ -241,3 +241,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+// Form success panel (December 8, 2026): when any form's .form-success panel gets
+// .show, bring it to the middle of the screen. Hiding a long form otherwise leaves
+// the customer looking at the footer on a phone.
+document.addEventListener('DOMContentLoaded', function () {
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.form-success').forEach(function (panel) {
+    new MutationObserver(function () {
+      if (!panel.classList.contains('show')) return;
+      panel.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      panel.focus({ preventScroll: true });
+    }).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  });
+});

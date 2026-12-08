@@ -19,7 +19,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=20261205f">
+  <link rel="stylesheet" href="/css/style.css?v=20261208a">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
@@ -134,15 +134,6 @@
     .related-service a { font-weight: 600; }
 
     /* Success banner */
-    .submit-banner {
-      display: none;
-      max-width: 680px; margin: 0 auto 1.5rem;
-      background: #E6F4EA; border: 1px solid #86C19C;
-      color: #1F5632; padding: 1rem 1.25rem;
-      border-radius: var(--radius);
-      text-align: center; font-size: 1rem;
-    }
-    .submit-banner.show { display: block; }
 
     /* Locations grid (2 shops) */
     .locations-grid-canvas {
@@ -289,9 +280,7 @@
         <p>Tell us about your boat, where it spent the winter and what you want done. We'll get back to you with a quote.</p>
       </div>
 
-      <div class="submit-banner" id="submit-banner" role="status" aria-live="polite">
-        Thanks, your request has been received. Javier or Nick will be in touch.
-      </div>
+      <div class="form-success" id="submit-banner" role="status" aria-live="polite" tabindex="-1"><svg class="form-success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg><h3>Request received.</h3><p>Javier or Nick will be in touch.</p><p class="form-success-call">Need it sooner? Call <a href="tel:2893250457">289-325-0457</a>.</p><div class="form-success-next"><a class="btn btn-outline" href="/ourwork">See our recent work</a><a class="form-success-ig" href="https://www.instagram.com/torontoyachtclub" target="_blank" rel="noopener">Follow us on Instagram</a></div></div>
 
       <div class="form-container" id="sl-form-container">
         <form id="sl-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_spring_launch_estimate" tooldescription="Request a free estimate for spring launch work on your boat: shrink wrap removal, de-winterizing, batteries, cleaning, bottom paint and launch.">

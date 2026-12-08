@@ -18,7 +18,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap"></noscript>
   <link rel="preload" as="image" href="/images/fiberglass-repair/tyc-fiberglass-repair-hero-2-mobile.webp" type="image/webp" fetchpriority="high" media="(max-width: 600px)">
   <link rel="preload" as="image" href="/images/fiberglass-repair/tyc-fiberglass-repair-hero-2.webp" type="image/webp" fetchpriority="high" media="(min-width: 601px)">
-  <link rel="stylesheet" href="/css/style.css?v=20261205f">
+  <link rel="stylesheet" href="/css/style.css?v=20261208a">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
@@ -100,15 +100,6 @@
 
 
     /* Success banner */
-    .submit-banner {
-      display: none;
-      max-width: 680px; margin: 0 auto 1.5rem;
-      background: #E6F4EA; border: 1px solid #86C19C;
-      color: #1F5632; padding: 1rem 1.25rem;
-      border-radius: var(--radius);
-      text-align: center; font-size: 1rem;
-    }
-    .submit-banner.show { display: block; }
 
     /* FAQ */
     .faq-list { max-width: 780px; margin: 0 auto; }
@@ -276,9 +267,7 @@
         <p>Tell us about the damage and upload clear photos. Photos are how we quote this work.</p>
       </div>
 
-      <div class="submit-banner" id="submit-banner" role="status" aria-live="polite">
-        Thanks, your request has been received. We will be in touch.
-      </div>
+      <div class="form-success" id="submit-banner" role="status" aria-live="polite" tabindex="-1"><svg class="form-success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg><h3>Request received.</h3><p>We will be in touch.</p><p class="form-success-call">Need it sooner? Call <a href="tel:2893250457">289-325-0457</a>.</p><div class="form-success-next"><a class="btn btn-outline" href="/ourwork">See our recent work</a><a class="form-success-ig" href="https://www.instagram.com/torontoyachtclub" target="_blank" rel="noopener">Follow us on Instagram</a></div></div>
 
       <div class="form-container" id="fiberglass-form-container">
         <form id="fiberglass-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_fiberglass_repair_estimate_keswick" tooldescription="Request a free estimate for fiberglass or gel coat repair at the Keswick shop on Lake Simcoe. Photos of the damage help.">
