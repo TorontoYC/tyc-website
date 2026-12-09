@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function photo(el) {
     var im = el.querySelector('img');
     if (el.hasAttribute('data-full')) return { src: el.getAttribute('data-full'), alt: main.alt };
+    if (el.hasAttribute('data-large')) return { src: el.getAttribute('data-large'), alt: im.alt };
     var source = el.querySelector('picture source[type="image/webp"]') || el.querySelector('picture source');
     var src = (source && largest(source.getAttribute('srcset'))) || largest(im.getAttribute('srcset')) || im.getAttribute('src');
     return { src: src, alt: im.alt };
