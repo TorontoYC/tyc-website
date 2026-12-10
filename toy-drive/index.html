@@ -11,6 +11,11 @@
   <meta property="og:description" content="Sign up your family or nominate a family. Pickup Saturday, December 19 at our Keswick shop. Form closes Tuesday, December 15 at noon.">
   <meta property="og:url" content="https://torontoyachtclub.ca/toy-drive">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://torontoyachtclub.ca/images/tyc-toy-drive-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Paper-cut illustration of a yacht strung with Christmas lights">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -29,7 +34,7 @@
     .td-bar img { width: 30px; height: auto; flex: none; }
     .td-bar p { margin: 0; font-weight: 600; font-size: 0.98rem; letter-spacing: 0.01em; }
     .td-bar strong { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.15rem; margin-right: 0.35rem; }
-    @media (max-width: 600px) { .td-from { display: none; } .td-bar p { font-size: 0.85rem; white-space: nowrap; } .td-bar strong { font-size: 1.02rem; } .td-bar-inner { gap: 0.6rem; padding: 0.6rem 1rem; } .td-details dt { flex-basis: 4.5rem; } .td-details dd { font-size: 0.95rem; } .td-intro > p { font-size: 1rem; margin-bottom: 1rem; } }
+    @media (max-width: 600px) { .td-from { display: none; } .td-bar p { font-size: 0.85rem; white-space: nowrap; } .td-bar strong { font-size: 1.02rem; } .td-bar-inner { gap: 0.6rem; padding: 0.6rem 1rem; } .td .td-details dt { flex-basis: 4.5rem; } .td .td-details dd { font-size: 0.95rem; } .td-intro > p { font-size: 1rem; margin-bottom: 1rem; } }
     .td-bunting { display: block; margin-top: -2px; }
 
     .td-main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 2rem; }
@@ -42,8 +47,7 @@
     .td-details div:last-child { border-bottom: 1px dashed rgba(29,75,56,.35); }
     .td-details dt { flex: 0 0 6.5rem; font-weight: 700; color: var(--td-red); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; padding-top: 0.2rem; }
     .td-details dd { margin: 0; line-height: 1.5; }
-    .td-boat { display: none; width: 100%; max-width: 380px; margin: 1.5rem auto 0; }
-    @media (min-width: 900px) { .td-boat { display: block; } }
+    .td-art img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(11,29,51,.15); margin: 0 0 1.25rem; }
 
     .td-formwrap { background: #fff; border-radius: 14px; box-shadow: 0 18px 50px rgba(11,29,51,.12); overflow: hidden; }
     .td-formwrap::before { content: ''; display: block; height: 12px; background: repeating-linear-gradient(-45deg, var(--td-red) 0 14px, #fff 14px 28px); }
@@ -110,6 +114,7 @@
   <main>
     <section class="td-main" id="signup">
       <div class="td-intro">
+        <picture class="td-art"><source srcset="/images/tyc-toy-drive-boat.webp" type="image/webp"><img src="/images/tyc-toy-drive-boat.jpg" alt="Paper-cut illustration of a yacht strung with Christmas lights, a wrapped gift on deck" width="900" height="471" fetchpriority="high"></picture>
         <h1>Sign up your family, <em>or nominate one</em></h1>
         <p>We're buying and wrapping 100 gifts for kids in Georgina this Christmas. One gift per child, picked up at our Keswick shop, with Santa there to say hello.</p>
         <dl class="td-details">
@@ -118,20 +123,7 @@
           <div><dt>Closes</dt><dd>Tuesday, December 15 at noon, or sooner once all 100 gifts are spoken for</dd></div>
           <div><dt>For</dt><dd>Families in Georgina: Keswick, Sutton, Pefferlaw, Jackson's Point and nearby</dd></div>
         </dl>
-        <svg class="td-boat" viewBox="0 0 400 300" role="img" aria-label="A boat strung with Christmas lights, with a wrapped gift on deck">
-<line x1="200" y1="30" x2="200" y2="200" stroke="#0B1D33" stroke-width="4"/>
-<path d="M200 22 l6 12 13 1-10 8 4 13-13-7-13 7 4-13-10-8 13-1z" fill="#C49A3C"/>
-<path d="M70 198 L200 42 M330 198 L200 42" stroke="#0B1D33" stroke-width="1" opacity=".5"/>
-<circle cx="189" cy="53" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="178" cy="66" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="168" cy="80" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="157" cy="93" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="146" cy="106" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="135" cy="119" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="124" cy="132" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="113" cy="145" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="102" cy="158" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="92" cy="172" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="81" cy="185" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="211" cy="53" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="222" cy="66" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="232" cy="80" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="243" cy="93" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="254" cy="106" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="265" cy="119" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="276" cy="132" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="287" cy="145" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="298" cy="158" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="308" cy="172" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="319" cy="185" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/>
-<rect x="150" y="160" width="90" height="40" rx="6" fill="#fff" stroke="#0B1D33" stroke-width="3"/>
-<rect x="160" y="168" width="22" height="14" rx="2" fill="#9cc3e0"/><rect x="190" y="168" width="22" height="14" rx="2" fill="#9cc3e0"/>
-<rect x="252" y="172" width="34" height="28" fill="#B3262E" stroke="#0B1D33" stroke-width="2"/><rect x="266" y="172" width="6" height="28" fill="#C49A3C"/><rect x="252" y="183" width="34" height="6" fill="#C49A3C"/>
-<path d="M262 172 q7-14 7 0 q0-14 7 0" fill="none" stroke="#C49A3C" stroke-width="3"/>
-<path d="M40 200 L360 200 L335 245 Q200 258 80 245 Z" fill="#0B1D33"/>
-<path d="M60 214 L352 214" stroke="#B3262E" stroke-width="5"/>
-<path d="M10 258 q25-12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#2E6DA4" stroke-width="4" opacity=".6"/>
-<path d="M30 276 q25-12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#2E6DA4" stroke-width="3" opacity=".35"/>
-</svg>
+
       </div>
 
       <div class="td-formwrap"><div class="td-formbody" id="toy-form-container">
