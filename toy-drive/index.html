@@ -74,6 +74,11 @@
     #toy-form .btn-primary:hover { background: var(--td-red-dark); border-color: var(--td-red-dark); }
     .td-formbody .form-success { margin: 0; padding: 1rem 0 0.5rem; border: 0; box-shadow: none; }
     .td-formbody .form-success h3 { color: var(--td-green); }
+    .td-formbody .form-success .td-num-label { margin: 0.75rem 0 0 !important; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--td-red); font-weight: 700; }
+    .td-formbody .form-success .td-num { font-family: 'DM Serif Display', Georgia, serif; font-size: 2.4rem; color: var(--td-green); margin: 0.1rem 0 0.5rem !important; letter-spacing: 0.04em; }
+    .td-tags { list-style: none; padding: 0; margin: 0 auto 1rem; display: inline-block; text-align: left; }
+    .td-tags li { padding: 0.3rem 0; border-bottom: 1px dashed #ddd; font-size: 0.95rem; }
+    .td-tags b { color: var(--td-red); margin-right: 0.4rem; }
 
     .td-how { background: var(--td-green); color: #f3efe4; padding: 3rem 1.25rem; }
     .td-how-inner { max-width: 900px; margin: 0 auto; }
@@ -130,6 +135,8 @@
         <div id="toy-form-header"><h2>Request gifts</h2><p class="td-sub">About two minutes. No children's names needed.</p></div>
         <form id="toy-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_toy_drive_gifts" tooldescription="Sign up a Georgina family, or nominate one, for Toronto Yacht Club's December 2026 toy drive.">
           <input type="hidden" name="_form_name" value="Toy Drive request">
+          <input type="hidden" name="gift_number" id="gift_number" value="">
+          <input type="hidden" name="gift_tags" id="gift_tags" value="">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" toolparamdescription="Spam check. Always leave this empty.">
 
           <div class="form-group">
@@ -201,16 +208,16 @@
           <div class="form-submit"><button type="submit" class="btn btn-primary btn-large">Send</button></div>
         </form>
 
-        <div class="form-success" id="form-success" role="status" aria-live="polite" tabindex="-1"><svg class="form-success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg><h3>You're on the list.</h3><p>We'll email you by Wednesday, December 16 with your pickup time and number. If the 100 gifts are already spoken for, we'll tell you and point you to another local toy drive.</p><p class="form-success-call">Questions? Call <a href="tel:2893250457">289-325-0457</a>.</p></div>
+        <div class="form-success" id="form-success" role="status" aria-live="polite" tabindex="-1"><svg class="form-success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg><h3>You're on the list.</h3><p class="td-num-label">Your gift number</p><p class="td-num" id="td-num"></p><ul class="td-tags" id="td-tags"></ul><p>Take a screenshot of this. Your gifts will be tagged with this number. We'll email you by Wednesday, December 16 with your pickup time. If the 100 gifts are already spoken for, we'll tell you and point you to another local toy drive.</p><p class="form-success-call">Questions? Call <a href="tel:2893250457">289-325-0457</a>.</p></div>
       </div></div>
     </section>
 
     <section class="td-how"><div class="td-how-inner">
       <h2>How it works</h2>
       <ol>
-        <li><strong>Fill out the form</strong>One gift per child, up to 4 children per family.</li>
-        <li><strong>Get your pickup time</strong>We email you by Wednesday, December 16 with your time and pickup number.</li>
-        <li><strong>Come get them</strong>Gifts are wrapped and tagged by number, not name. Come in and see Santa, or pull up and we'll bring them to your car.</li>
+        <li><strong>Fill out the form</strong>One gift per child, up to 4 children per family. You get a gift number right away.</li>
+        <li><strong>Get your pickup time</strong>We email you by Wednesday, December 16 with your time.</li>
+        <li><strong>Come get them</strong>Give us your gift number. Gifts are wrapped and tagged by number, not name. Come in and see Santa, or pull up and we'll bring them to your car.</li>
       </ol>
       <p class="td-nominate">Nominating a family? You pick up the gifts and pass them along, so the family doesn't need to be contacted and stays anonymous.</p>
     </div></section>
@@ -224,6 +231,27 @@
     var nominee = document.getElementById('nominee-group');
     var addBtn = document.getElementById('add-child');
     var shown = 1;
+
+    // Gift number, made once per page load so a retry keeps the same number.
+    // 31 characters with no look-alikes (no 0, O, 1, I, L): about 920,000 combinations.
+    var ALPHA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+    var giftNumber = 'TD-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), function (n) { return ALPHA[n % ALPHA.length]; }).join('');
+    var tagLines = [];
+    function buildTags() {
+      tagLines = [];
+      for (var i = 1; i <= 4; i++) {
+        var block = document.getElementById('child-' + i);
+        var age = form.querySelector('[name="child_' + i + '_age"]').value;
+        if (block.hidden || !age) continue;
+        var g = form.querySelector('[name="child_' + i + '_gift_for"]').value;
+        var likes = form.querySelector('[name="child_' + i + '_likes"]').value.trim();
+        var who = g === 'No preference' ? 'Any' : g;
+        tagLines.push({ tag: giftNumber + '-' + (tagLines.length + 1), desc: who + ', age ' + age + (likes ? ' (' + likes + ')' : '') });
+      }
+      document.getElementById('gift_number').value = giftNumber;
+      document.getElementById('gift_tags').value = tagLines.map(function (t) { return t.tag + ': ' + t.desc; }).join(' | ');
+      form.querySelector('[name="_form_name"]').value = 'Toy Drive request ' + giftNumber;
+    }
 
     form.querySelectorAll('[name="request_type"]').forEach(function (r) {
       r.addEventListener('change', function () {
@@ -247,6 +275,7 @@
       btn.textContent = 'Sending...';
       var res, data;
       try {
+        buildTags();
         res = await fetch('/api/send', { method: 'POST', body: new FormData(form) });
         try { data = await res.json(); } catch (_) { data = null; }
       } catch (_) {
@@ -261,6 +290,12 @@
         form.style.display = 'none';
         var hdr = document.getElementById('toy-form-header');
         if (hdr) hdr.style.display = 'none';
+        document.getElementById('td-num').textContent = giftNumber;
+        var list = document.getElementById('td-tags');
+        tagLines.forEach(function (t) {
+          var li = document.createElement('li'); var b = document.createElement('b');
+          b.textContent = t.tag; li.appendChild(b); li.appendChild(document.createTextNode(t.desc)); list.appendChild(li);
+        });
         document.getElementById('form-success').classList.add('show');
         document.getElementById('toy-form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
