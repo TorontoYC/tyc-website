@@ -26,8 +26,10 @@
       --blue: #2E6DA4;
       --cream: #F7F5F0;
       --white: #FFFFFF;
-      --gold: #C49A3C;
-      --gold-light: #D4AF5E;
+      --accent: #C49A3C;
+      --accent-hover: #D4AF5E;
+      --quiet: #8FA9C4;
+      --quiet-text: #4F6378;
       --text: #1E1E1E;
       --text-light: #5A5A5A;
       --text-on-dark: #E0E6EC;
@@ -54,7 +56,7 @@
     img { max-width: 100%; height: auto; display: block; }
 
     a { color: var(--blue); text-decoration: none; transition: color var(--transition); }
-    a:hover { color: var(--gold); }
+    a:hover { color: var(--accent); }
 
     h1, h2, h3, h4 {
       font-family: 'DM Serif Display', Georgia, serif;
@@ -73,7 +75,7 @@
       font-family: 'Source Sans 3', sans-serif;
       font-size: 0.75rem; font-weight: 600;
       letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 0.5rem;
+      color: var(--quiet); margin-bottom: 0.5rem;
     }
 
     /* ===== STRIPPED HEADER ===== */
@@ -90,13 +92,13 @@
     .lp-logo img { height: 52px; width: auto; display: block; }
     .lp-phone-link {
       display: inline-flex; align-items: center; gap: 0.45rem;
-      background: var(--gold); color: var(--navy);
+      background: var(--accent); color: var(--navy);
       padding: 0.6rem 1.1rem; border-radius: var(--radius);
       font-weight: 700; font-size: 1rem;
       transition: background var(--transition);
       white-space: nowrap;
     }
-    .lp-phone-link:hover { background: var(--gold-light); color: var(--navy); }
+    .lp-phone-link:hover { background: var(--accent-hover); color: var(--navy); }
     .lp-phone-link svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
 
     /* ===== HERO ===== */
@@ -150,7 +152,7 @@
       padding-bottom: 2px;
       transition: color var(--transition), border-color var(--transition);
     }
-    .lp-hero-sms:hover { color: var(--gold); border-color: var(--gold); }
+    .lp-hero-sms:hover { color: var(--accent); border-color: var(--accent); }
 
     /* ===== BUTTONS ===== */
     .btn {
@@ -161,8 +163,8 @@
       cursor: pointer; transition: all var(--transition);
       text-align: center; white-space: nowrap;
     }
-    .btn-primary { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-    .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); }
+    .btn-primary { background: var(--accent); color: var(--navy); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--navy); }
     .btn-secondary { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.7); }
     .btn-secondary:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
     .btn-block { width: 100%; }
@@ -184,7 +186,7 @@
     .service-block {
       background: var(--white);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--gold);
+      border-top: 4px solid var(--quiet);
       border-radius: var(--radius);
       padding: 2rem 1.75rem;
       box-shadow: 0 2px 10px var(--shadow);
@@ -202,7 +204,7 @@
       content: '';
       position: absolute; left: 0; top: 50%;
       width: 8px; height: 8px;
-      background: var(--gold);
+      background: var(--quiet);
       border-radius: 50%;
       transform: translateY(-50%);
     }
@@ -219,7 +221,7 @@
     .trust-number {
       font-family: 'DM Serif Display', Georgia, serif;
       font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-      color: var(--gold);
+      color: var(--quiet);
       line-height: 1.1;
       margin-bottom: 0.35rem;
     }
@@ -295,7 +297,7 @@
       display: inline-block;
       font-family: 'DM Serif Display', Georgia, serif;
       font-size: 1.75rem;
-      color: var(--gold-text, #8A6A1F);
+      color: var(--quiet-text, #4F6378);
       margin-top: 0.75rem;
     }
     .location-map {
@@ -320,11 +322,11 @@
       font-size: 1.2rem; margin-bottom: 0.5rem;
     }
     .lp-footer a { color: var(--text-on-dark); }
-    .lp-footer a:hover { color: var(--gold); }
+    .lp-footer a:hover { color: var(--accent); }
     .lp-footer .lp-footer-phone {
-      font-size: 1.15rem; font-weight: 700; color: var(--gold); letter-spacing: 0.02em;
+      font-size: 1.15rem; font-weight: 700; color: var(--accent); letter-spacing: 0.02em;
     }
-    .lp-footer .lp-footer-phone:hover { color: var(--gold-light); }
+    .lp-footer .lp-footer-phone:hover { color: var(--accent-hover); }
     .lp-footer-links {
       margin: 0.75rem 0 1rem;
       font-size: 0.9rem;
@@ -361,7 +363,7 @@
 
     /* ===== GA CONVERSION: highlight phone on tap ===== */
     @media (hover: none) {
-      .lp-phone-link:active { background: var(--gold-light); }
+      .lp-phone-link:active { background: var(--accent-hover); }
     }
   </style>
   <!-- Google tag (gtag.js) -->

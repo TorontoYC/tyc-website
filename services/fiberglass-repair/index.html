@@ -52,7 +52,7 @@
     .repair-blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
     .repair-block {
       background: var(--white); border: 1px solid var(--border);
-      border-top: 4px solid var(--gold); border-radius: var(--radius);
+      border-top: 4px solid var(--quiet); border-radius: var(--radius);
       padding: 1.75rem 1.5rem; box-shadow: 0 2px 10px var(--shadow);
     }
     .repair-block h3 { margin-bottom: 0.65rem; font-size: 1.15rem; }
@@ -93,11 +93,11 @@
 
     .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; margin-top: 0.5rem; }
     .checkbox-group label { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer; font-size: 0.95rem; }
-    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); flex-shrink: 0; }
+    .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--navy); flex-shrink: 0; }
     @media (max-width: 600px) { .checkbox-group { grid-template-columns: 1fr; } }
     .file-upload-note { font-size: 0.85rem; color: var(--text-light); margin-top: 0.35rem; }
     .photo-upload-prominent {
-      background: var(--cream); border: 2px solid var(--gold);
+      background: var(--cream); border: 2px solid var(--quiet);
       border-radius: var(--radius); padding: 1.25rem;
     }
     .photo-upload-prominent label { color: var(--navy); font-size: 1.05rem; }
@@ -108,7 +108,7 @@
     }
     .location-card-refinishing {
       background: var(--white); border: 1px solid var(--border);
-      border-top: 4px solid var(--gold); border-radius: var(--radius);
+      border-top: 4px solid var(--quiet); border-radius: var(--radius);
       padding: 1.5rem 1.25rem; box-shadow: 0 2px 10px var(--shadow);
       display: flex; flex-direction: column;
     }
@@ -128,7 +128,7 @@
       color: var(--navy); list-style: none;
     }
     .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list summary::after { content: '+'; float: right; color: var(--gold); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+    .faq-list summary::after { content: '+'; float: right; color: var(--quiet); font-weight: 400; font-size: 1.4rem; line-height: 1; }
     .faq-list details[open] summary::after { content: '-'; }
     .faq-list details p { margin-top: 0.75rem; color: var(--text-light); line-height: 1.7; }
   </style>
