@@ -116,6 +116,14 @@
     var form = document.getElementById('inquiry-form');
     var btn  = form.querySelector('[type="submit"]');
 
+    // Pre-tick the service named in ?service= (links from the service cards)
+    var wanted = new URLSearchParams(window.location.search).get('service');
+    if (wanted) {
+      form.querySelectorAll('input[name="services"]').forEach(function (box) {
+        if (box.value === wanted) box.checked = true;
+      });
+    }
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       clearError();
