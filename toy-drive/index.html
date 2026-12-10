@@ -20,19 +20,67 @@
   <link rel="icon" href="/images/tyc-favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/images/tyc-favicon-192.png">
   <style>
-    .td-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto; }
-    .td-facts .location-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.5; }
-    .td-steps { max-width: 680px; margin: 0 auto; padding-left: 1.25rem; line-height: 1.7; }
-    .td-steps li { margin-bottom: 0.6rem; }
-    .td-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; border: 0; padding: 0; margin: 0.35rem 0 0; }
-    .td-choice label { display: flex; align-items: center; gap: 0.55rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 0.9rem; font-weight: 500; cursor: pointer; }
-    .td-choice input { width: 18px; height: 18px; accent-color: var(--gold); flex: none; }
-    .td-child { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1rem 0.25rem; margin: 0 0 1rem; }
-    .td-child legend { font-weight: 700; color: var(--navy); padding: 0 0.4rem; }
-    .td-add { margin: 0 0 1.25rem; }
+    /* Toy drive page only: its own Christmas look, separate from the site theme. */
+    .td { --td-red: #B3262E; --td-red-dark: #8E1B22; --td-green: #1D4B38; --td-cream: #FBF6EC; --td-gold: #C49A3C; background: var(--td-cream); color: #1d1d1d; }
+    .td-bar { background: var(--td-red); color: #fff; position: relative; overflow: hidden;
+      background-image: radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px), radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.1px);
+      background-size: 38px 38px, 23px 23px; background-position: 0 0, 11px 17px; }
+    .td-bar-inner { max-width: 1100px; margin: 0 auto; padding: 0.7rem 1.25rem; display: flex; align-items: center; gap: 0.9rem; }
+    .td-bar img { width: 30px; height: auto; flex: none; }
+    .td-bar p { margin: 0; font-weight: 600; font-size: 0.98rem; letter-spacing: 0.01em; }
+    .td-bar strong { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.15rem; margin-right: 0.35rem; }
+    @media (max-width: 600px) { .td-from { display: none; } .td-bar p { font-size: 0.85rem; white-space: nowrap; } .td-bar strong { font-size: 1.02rem; } .td-bar-inner { gap: 0.6rem; padding: 0.6rem 1rem; } .td-details dt { flex-basis: 4.5rem; } .td-details dd { font-size: 0.95rem; } .td-intro > p { font-size: 1rem; margin-bottom: 1rem; } }
+    .td-bunting { display: block; margin-top: -2px; }
+
+    .td-main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 2rem; }
+    @media (min-width: 900px) { .td-main { grid-template-columns: 0.85fr 1.15fr; align-items: start; gap: 3rem; padding-top: 2.5rem; } .td-intro { position: sticky; top: 1.5rem; } }
+    .td-intro h1 { font-family: 'DM Serif Display', Georgia, serif; color: var(--td-green); font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.1; margin: 0 0 0.75rem; }
+    .td-intro h1 em { color: var(--td-red); font-style: normal; }
+    .td-intro > p { font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.25rem; }
+    .td-details { margin: 0; padding: 0; }
+    .td-details div { display: flex; gap: 1rem; padding: 0.6rem 0; border-top: 1px dashed rgba(29,75,56,.35); }
+    .td-details div:last-child { border-bottom: 1px dashed rgba(29,75,56,.35); }
+    .td-details dt { flex: 0 0 6.5rem; font-weight: 700; color: var(--td-red); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.08em; padding-top: 0.2rem; }
+    .td-details dd { margin: 0; line-height: 1.5; }
+    .td-boat { display: none; width: 100%; max-width: 380px; margin: 1.5rem auto 0; }
+    @media (min-width: 900px) { .td-boat { display: block; } }
+
+    .td-formwrap { background: #fff; border-radius: 14px; box-shadow: 0 18px 50px rgba(11,29,51,.12); overflow: hidden; }
+    .td-formwrap::before { content: ''; display: block; height: 12px; background: repeating-linear-gradient(-45deg, var(--td-red) 0 14px, #fff 14px 28px); }
+    .td-formbody { padding: 1.75rem 1.5rem 2rem; }
+    @media (min-width: 600px) { .td-formbody { padding: 2.25rem 2.5rem 2.5rem; } }
+    .td-formbody h2 { font-family: 'DM Serif Display', Georgia, serif; color: var(--td-green); font-size: 1.7rem; margin: 0 0 0.25rem; }
+    .td-formbody .td-sub { color: #555; margin: 0 0 1.5rem; }
+    #toy-form .form-group label, .td-child legend { color: var(--td-green); }
+    #toy-form input:focus, #toy-form select:focus, #toy-form textarea:focus { border-color: var(--td-green); box-shadow: 0 0 0 3px rgba(29,75,56,.15); }
     #toy-form [hidden] { display: none !important; }
-    .td-note { font-size: 0.88rem; color: var(--text-light); margin-top: 0.35rem; line-height: 1.5; }
+    .td-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; border: 0; padding: 0; margin: 0.35rem 0 0; }
+    .td-choice label { display: flex; align-items: center; gap: 0.55rem; border: 2px solid #e4ddd0; border-radius: 10px; padding: 0.8rem 0.9rem; font-weight: 600; cursor: pointer; color: #1d1d1d !important; }
+    .td-choice label:has(input:checked) { border-color: var(--td-red); background: #fdf1f1; }
+    .td-choice input { width: 18px; height: 18px; accent-color: var(--td-red); flex: none; }
     @media (max-width: 600px) { .td-choice { grid-template-columns: 1fr; } }
+    .td-child { border: 0; border-left: 4px solid var(--td-green); background: #f6f8f4; border-radius: 0 10px 10px 0; padding: 0.9rem 1rem 0.2rem; margin: 0 0 1rem; }
+    .td-child legend { font-weight: 700; float: left; width: 100%; margin-bottom: 0.6rem; padding: 0; }
+    .td-child .form-row { clear: both; }
+    .td-add { margin: 0 0 1.5rem; background: transparent; color: var(--td-green); border: 2px dashed var(--td-green); }
+    .td-add:hover { background: var(--td-green); color: #fff; }
+    .td-note { font-size: 0.88rem; color: #666; margin-top: 0.35rem; line-height: 1.5; }
+    #toy-form .btn-primary { background: var(--td-red); border-color: var(--td-red); color: #fff; width: 100%; }
+    #toy-form .btn-primary:hover { background: var(--td-red-dark); border-color: var(--td-red-dark); }
+    .td-formbody .form-success { margin: 0; padding: 1rem 0 0.5rem; border: 0; box-shadow: none; }
+    .td-formbody .form-success h3 { color: var(--td-green); }
+
+    .td-how { background: var(--td-green); color: #f3efe4; padding: 3rem 1.25rem; }
+    .td-how-inner { max-width: 900px; margin: 0 auto; }
+    .td-how h2 { font-family: 'DM Serif Display', Georgia, serif; color: #fff; font-size: 1.8rem; margin: 0 0 1.5rem; }
+    .td-how ol { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 1.25rem; }
+    @media (min-width: 800px) { .td-how ol { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+    .td-how li { counter-increment: step; line-height: 1.55; }
+    .td-how li::before { content: counter(step); display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: 2.6rem; line-height: 1; color: var(--td-gold); margin-bottom: 0.4rem; }
+    .td-how li strong { color: #fff; display: block; margin-bottom: 0.2rem; }
+    .td-how .td-nominate { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.2); }
+    .td-foot { text-align: center; padding: 1.5rem 1.25rem 2rem; font-size: 0.9rem; color: #555; }
+    .td-foot a { color: var(--td-green); font-weight: 600; }
   </style>
   <!-- Google tag (gtag.js) -->
   <script>
@@ -48,42 +96,45 @@
     });
   </script>
 </head>
-<body>
-  <header class="site-header"><div class="container header-top"><a href="/" class="logo"><img src="/images/tyc-logo-white.svg" alt="Toronto Yacht Club" class="logo-img" width="74" height="88"></a>
-      <div class="header-ctas"><a href="/inquiries#estimate" class="btn btn-secondary">Get Estimate</a><a href="/book" class="btn btn-primary">Book Now</a></div><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button></div><nav class="main-nav" id="main-nav"><div class="container"><ul class="nav-list"><li><a href="/">Home</a></li><li><a href="/services">Services</a></li><li><a href="/history">About Us</a></li><li><a href="/ourwork">Our Work</a></li><li><a href="/inquiries">Contact</a></li><li><a href="/brokerage">Brokerage</a></li><li><a href="/blog">Blog</a></li><li><a href="/careers">Careers</a></li></ul></div></nav></header>
+<body class="td">
+  <header class="td-bar"><div class="td-bar-inner"><a href="/" aria-label="Toronto Yacht Club home"><img src="/images/tyc-logo-white.svg" alt="Toronto Yacht Club" width="30" height="36"></a><p><strong>Georgina Toy Drive</strong> 100 <span class="td-from">wrapped </span>gifts for local kids<span class="td-from">, from Toronto Yacht Club</span></p></div></header>
+  <svg class="td-bunting" aria-hidden="true" focusable="false" width="100%" height="34"><defs><pattern id="flags" width="168" height="34" patternUnits="userSpaceOnUse">
+<path d="M0 4 Q42 12 84 4 T168 4" fill="none" stroke="#7a5a2a" stroke-width="1.5"/>
+<path d="M8 6 L26 6 L17 28 Z" fill="#B3262E"/>
+<rect x="38" y="8" width="18" height="18" fill="#fff"/><rect x="38" y="8" width="9" height="9" fill="#1D4B38"/><rect x="47" y="17" width="9" height="9" fill="#1D4B38"/>
+<path d="M68 8 L86 8 L77 30 Z" fill="#C49A3C"/>
+<rect x="98" y="8" width="18" height="18" fill="#1D4B38"/><rect x="104" y="14" width="6" height="6" fill="#fff"/>
+<path d="M128 7 L146 7 L137 29 Z" fill="#fff" stroke="#B3262E" stroke-width="2"/>
+</pattern></defs><rect width="100%" height="34" fill="url(#flags)"/></svg>
   <main>
+    <section class="td-main" id="signup">
+      <div class="td-intro">
+        <h1>Sign up your family, <em>or nominate one</em></h1>
+        <p>We're buying and wrapping 100 gifts for kids in Georgina this Christmas. One gift per child, picked up at our Keswick shop, with Santa there to say hello.</p>
+        <dl class="td-details">
+          <div><dt>Pickup</dt><dd>Saturday, December 19, 10 AM to 2 PM</dd></div>
+          <div><dt>Where</dt><dd>Krates Marina, 290 The Queensway S, Keswick</dd></div>
+          <div><dt>Closes</dt><dd>Tuesday, December 15 at noon, or sooner once all 100 gifts are spoken for</dd></div>
+          <div><dt>For</dt><dd>Families in Georgina: Keswick, Sutton, Pefferlaw, Jackson's Point and nearby</dd></div>
+        </dl>
+        <svg class="td-boat" viewBox="0 0 400 300" role="img" aria-label="A boat strung with Christmas lights, with a wrapped gift on deck">
+<line x1="200" y1="30" x2="200" y2="200" stroke="#0B1D33" stroke-width="4"/>
+<path d="M200 22 l6 12 13 1-10 8 4 13-13-7-13 7 4-13-10-8 13-1z" fill="#C49A3C"/>
+<path d="M70 198 L200 42 M330 198 L200 42" stroke="#0B1D33" stroke-width="1" opacity=".5"/>
+<circle cx="189" cy="53" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="178" cy="66" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="168" cy="80" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="157" cy="93" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="146" cy="106" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="135" cy="119" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="124" cy="132" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="113" cy="145" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="102" cy="158" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="92" cy="172" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="81" cy="185" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="211" cy="53" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="222" cy="66" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="232" cy="80" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="243" cy="93" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="254" cy="106" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="265" cy="119" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="276" cy="132" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/><circle cx="287" cy="145" r="5" fill="#B3262E" stroke="#0B1D33" stroke-width="1"/><circle cx="298" cy="158" r="5" fill="#C49A3C" stroke="#0B1D33" stroke-width="1"/><circle cx="308" cy="172" r="5" fill="#1D4B38" stroke="#0B1D33" stroke-width="1"/><circle cx="319" cy="185" r="5" fill="#ffffff" stroke="#0B1D33" stroke-width="1"/>
+<rect x="150" y="160" width="90" height="40" rx="6" fill="#fff" stroke="#0B1D33" stroke-width="3"/>
+<rect x="160" y="168" width="22" height="14" rx="2" fill="#9cc3e0"/><rect x="190" y="168" width="22" height="14" rx="2" fill="#9cc3e0"/>
+<rect x="252" y="172" width="34" height="28" fill="#B3262E" stroke="#0B1D33" stroke-width="2"/><rect x="266" y="172" width="6" height="28" fill="#C49A3C"/><rect x="252" y="183" width="34" height="6" fill="#C49A3C"/>
+<path d="M262 172 q7-14 7 0 q0-14 7 0" fill="none" stroke="#C49A3C" stroke-width="3"/>
+<path d="M40 200 L360 200 L335 245 Q200 258 80 245 Z" fill="#0B1D33"/>
+<path d="M60 214 L352 214" stroke="#B3262E" stroke-width="5"/>
+<path d="M10 258 q25-12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#2E6DA4" stroke-width="4" opacity=".6"/>
+<path d="M30 276 q25-12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#2E6DA4" stroke-width="3" opacity=".35"/>
+</svg>
+      </div>
 
-  <section class="hero"><div class="container"><div class="hero-content">
-    <p class="section-label">Georgina Toy Drive 2026</p>
-    <h1>100 wrapped gifts for Georgina kids</h1>
-    <p>We're buying and wrapping 100 gifts for local children this Christmas. If your family could use a hand this year, or you know a family that could, fill out the form below. Pickup is at our Keswick shop on Saturday, December 19, with Santa on site.</p>
-    <div class="hero-ctas"><a href="#signup" class="btn btn-large btn-primary">Sign up or nominate</a></div>
-  </div></div></section>
-
-  <section class="section section-alt"><div class="container">
-    <div class="td-facts">
-      <div class="location-card"><h3>Pickup day</h3><p>Saturday, December 19<br>10:00 AM to 2:00 PM</p></div>
-      <div class="location-card"><h3>Where</h3><address>Krates Marina<br>290 The Queensway S, Keswick</address></div>
-      <div class="location-card"><h3>Form closes</h3><p>Tuesday, December 15 at noon, or sooner if all 100 gifts are spoken for.</p></div>
-      <div class="location-card"><h3>Who it's for</h3><p>Families living in Georgina: Keswick, Sutton, Pefferlaw, Jackson's Point and nearby.</p></div>
-    </div>
-  </div></section>
-
-  <section class="section"><div class="container">
-    <div class="section-header"><h2>How it works</h2></div>
-    <ol class="td-steps">
-      <li>Fill out the form: one gift per child, up to 4 children per family.</li>
-      <li>We email you by Wednesday, December 16 with your pickup time and pickup number.</li>
-      <li>Come by at your time. Gifts are wrapped and tagged by number, not name. Stay to see Santa, or pull up and we'll bring the gifts out to your car.</li>
-    </ol>
-    <p class="td-note" style="max-width:680px;margin:1rem auto 0;">Nominating a family? You pick up the gifts and pass them along, so the family doesn't need to be contacted and stays anonymous.</p>
-  </div></section>
-
-  <section class="section section-alt" id="signup">
-    <div class="container">
-      <div class="form-container" id="toy-form-container">
-        <div class="form-header" id="toy-form-header"><h2>Sign up or nominate a family</h2><p>Takes about two minutes. No names of children needed.</p></div>
-
+      <div class="td-formwrap"><div class="td-formbody" id="toy-form-container">
+        <div id="toy-form-header"><h2>Request gifts</h2><p class="td-sub">About two minutes. No children's names needed.</p></div>
         <form id="toy-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_toy_drive_gifts" tooldescription="Sign up a Georgina family, or nominate one, for Toronto Yacht Club's December 2026 toy drive.">
           <input type="hidden" name="_form_name" value="Toy Drive request">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" toolparamdescription="Spam check. Always leave this empty.">
@@ -157,13 +208,20 @@
         </form>
 
         <div class="form-success" id="form-success" role="status" aria-live="polite" tabindex="-1"><svg class="form-success-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg><h3>You're on the list.</h3><p>We'll email you by Wednesday, December 16 with your pickup time and number. If the 100 gifts are already spoken for, we'll tell you and point you to another local toy drive.</p><p class="form-success-call">Questions? Call <a href="tel:2893250457">289-325-0457</a>.</p></div>
-      </div>
-    </div>
-  </section>
+      </div></div>
+    </section>
 
+    <section class="td-how"><div class="td-how-inner">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Fill out the form</strong>One gift per child, up to 4 children per family.</li>
+        <li><strong>Get your pickup time</strong>We email you by Wednesday, December 16 with your time and pickup number.</li>
+        <li><strong>Come get them</strong>Gifts are wrapped and tagged by number, not name. Come in and see Santa, or pull up and we'll bring them to your car.</li>
+      </ol>
+      <p class="td-nominate">Nominating a family? You pick up the gifts and pass them along, so the family doesn't need to be contacted and stays anonymous.</p>
+    </div></section>
   </main>
-  <footer class="site-footer"><div class="container">
-    <div class="footer-grid"><div class="footer-col"><img src="/images/tyc-logo-white.svg" alt="Toronto Yacht Club" class="footer-logo" width="67" height="80"><h2>Toronto Yacht Club</h2><p>Marine detailing, repair, canvas and shrink wrap from our shops in Keswick, Port Severn and Brechin, plus mobile service across Toronto. Since 2017.</p><div class="social-icons" style="margin-top:1rem;"><a href="https://maps.google.com/maps?cid=16107334461787142793" aria-label="Google reviews" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></a><a href="https://www.facebook.com/share/1Hj6jngaML/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.instagram.com/torontoyachtclub" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a></div></div><div class="footer-col"><h2>Quick Links</h2><ul class="footer-nav"><li><a href="/services">Services</a></li><li><a href="/history">About Us</a></li><li><a href="/ourwork">Our Work</a></li><li><a href="/brokerage">Brokerage</a></li><li><a href="/blog">Blog</a></li><li><a href="/inquiries">Contact / Inquiries</a></li><li><a href="/careers">Careers</a></li></ul></div><div class="footer-col"><h2>Contact</h2><address><a href="tel:2893250457">289-325-0457</a><br><a href="mailto:info@torontoyachtclub.ca">info@torontoyachtclub.ca</a><br><br>Mon–Fri: 9:00 AM – 6:00 PM</address></div><div class="footer-col"><h2>Locations</h2><address>Krates Marina, Keswick<br>Driftwood Cove, Port Severn<br>Grand Harbour, Brechin<br>Toronto &amp; GTA (mobile service)</address></div></div><div class="footer-bottom">&copy; 2026 Toronto Yacht Club. All rights reserved. <span class="footer-legal"><a href="/privacy">Privacy</a> · <a href="/service-terms">Terms</a></span></div></div></footer>
+  <footer class="td-foot">Toronto Yacht Club, Keswick. Questions? <a href="tel:2893250457">289-325-0457</a> · <a href="/privacy">Privacy</a></footer>
   <script src="/js/main.js"></script>
   <script>
   (function () {
@@ -210,7 +268,7 @@
         var hdr = document.getElementById('toy-form-header');
         if (hdr) hdr.style.display = 'none';
         document.getElementById('form-success').classList.add('show');
-        document.getElementById('signup').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('toy-form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
         btn.disabled = false;
         btn.textContent = 'Send';
