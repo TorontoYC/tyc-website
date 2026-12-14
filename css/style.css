@@ -176,7 +176,7 @@ h4 { font-size: 1.1rem; }
 
 /* Fullscreen hero: homepage */
 .hero-fullscreen {
-  position: relative; min-height: 85vh;
+  position: relative; min-height: 85vh; min-height: 85svh;
   display: flex; align-items: center; justify-content: center;
   text-align: center; color: var(--white); overflow: hidden; padding: 2rem 0;
 }
