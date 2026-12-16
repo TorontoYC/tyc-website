@@ -125,15 +125,15 @@
         <dl class="td-details">
           <div><dt>Pickup</dt><dd>Saturday, December 19, 10 AM to 2 PM</dd></div>
           <div><dt>Where</dt><dd>Krates Marina, 290 The Queensway S, Keswick</dd></div>
-          <div><dt>Closes</dt><dd>Tuesday, December 15 at noon, or sooner once all 100 gifts are spoken for</dd></div>
+          <div><dt>Closed</dt><dd>Sign-ups closed Tuesday, December 15 at noon</dd></div>
           <div><dt>For</dt><dd>Families in Georgina: Keswick, Sutton, Pefferlaw, Jackson's Point and nearby</dd></div>
         </dl>
 
       </div>
 
       <div class="td-formwrap"><div class="td-formbody" id="toy-form-container">
-        <div id="toy-form-header"><h2>Request gifts</h2><p class="td-sub">About two minutes. No children's names needed.</p></div>
-        <form id="toy-form" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_toy_drive_gifts" tooldescription="Sign up a Georgina family, or nominate one, for Toronto Yacht Club's December 2026 toy drive.">
+        <div id="toy-form-header"><h2>Sign-ups are closed</h2><p class="td-sub">Thank you to everyone who signed up or nominated a family.</p><p>Families on the list will get their pickup time by email. Pickup is Saturday, December 19, 10 AM to 2 PM, at Krates Marina, 290 The Queensway S, Keswick.</p><p>Still need help this Christmas? Try the Keswick Optimist Club toy drive or Neighbourhood Network.</p><p>Questions? Call <a href="tel:2893250457">289-325-0457</a>.</p></div>
+        <form id="toy-form" hidden style="display:none" action="/api/send" method="POST" enctype="multipart/form-data" toolname="request_toy_drive_gifts" tooldescription="Sign up a Georgina family, or nominate one, for Toronto Yacht Club's December 2026 toy drive.">
           <input type="hidden" name="_form_name" value="Toy Drive request">
           <input type="hidden" name="gift_number" id="gift_number" value="">
           <input type="hidden" name="gift_tags" id="gift_tags" value="">
